@@ -30,7 +30,7 @@
       "f5t": "17 languages", "f5d": "Mark speaks your device's language, so there is nothing to read.",
       "f6t": "Peace of mind", "f6d": "No ads, works offline and collects no data.",
       "langs": "17, with voice",
-      "price": "3 games free, “Unlock all” is a one-time purchase"
+      "price": "3 games free, all 30 with a subscription"
     },
     "uk": {
       "name": "Котик Марк",
@@ -45,7 +45,7 @@
       "f5t": "17 мов", "f5d": "Марк говорить мовою пристрою, тож читати нічого не треба.",
       "f6t": "Спокій для батьків", "f6d": "Без реклами, працює без інтернету й не збирає даних.",
       "langs": "17, з голосом",
-      "price": "3 гри безкоштовно, «Відкрити все» — разова покупка"
+      "price": "3 гри безкоштовно, усі 30 — за підпискою"
     },
     "ru": {
       "name": "Котик Марк",
@@ -60,7 +60,7 @@
       "f5t": "17 языков", "f5d": "Марк говорит на языке устройства, так что читать ничего не нужно.",
       "f6t": "Спокойствие для родителей", "f6d": "Без рекламы, работает без интернета и не собирает данных.",
       "langs": "17, с голосом",
-      "price": "3 игры бесплатно, «Открыть всё» — разовая покупка"
+      "price": "3 игры бесплатно, все 30 — по подписке"
     },
     "sk": {
       "name": "Mačiatko Mark",
@@ -75,7 +75,7 @@
       "f5t": "17 jazykov", "f5d": "Mark hovorí jazykom zariadenia, nič netreba čítať.",
       "f6t": "Pokoj pre rodičov", "f6d": "Bez reklám, funguje offline a nezbiera žiadne údaje.",
       "langs": "17, s hlasom",
-      "price": "3 hry zadarmo, „Odomknúť všetko“ je jednorazový nákup"
+      "price": "3 hry zadarmo, všetkých 30 s predplatným"
     }
   }
 }

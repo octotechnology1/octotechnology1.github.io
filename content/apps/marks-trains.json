@@ -50,7 +50,7 @@
       "f6t": "Mark speaks",
       "f6d": "17 languages with Mark's voice, calm music and real railway sounds.",
       "langs": "17 languages",
-      "price": "First levels and the depot free"
+      "price": "3 levels and the depot free, then a subscription"
     },
     "uk": {
       "name": "Потяги Марка",
@@ -71,7 +71,7 @@
       "f6t": "Марк говорить",
       "f6d": "17 мов голосом Марка, спокійна музика й справжні звуки залізниці.",
       "langs": "17 мов",
-      "price": "Перші рівні та депо — безкоштовно"
+      "price": "3 рівні та депо безкоштовно, далі — підписка"
     },
     "ru": {
       "name": "Поезда Марка",
@@ -92,7 +92,7 @@
       "f6t": "Марк говорит",
       "f6d": "17 языков голосом Марка, спокойная музыка и настоящие звуки железной дороги.",
       "langs": "17 языков",
-      "price": "Первые уровни и депо — бесплатно"
+      "price": "3 уровня и депо бесплатно, дальше — подписка"
     },
     "sk": {
       "name": "Markove vláčiky",
@@ -113,7 +113,7 @@
       "f6t": "Mark hovorí",
       "f6d": "17 jazykov s Markovým hlasom, pokojná hudba a skutočné zvuky železnice.",
       "langs": "17 jazykov",
-      "price": "Prvé úrovne a depo zadarmo"
+      "price": "3 úrovne a depo zadarmo, potom predplatné"
     }
   }
 }

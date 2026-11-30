@@ -30,7 +30,7 @@
       "f5t": "Before and after", "f5d": "Your child sees how the room became clean and cosy.",
       "f6t": "Mark is proud", "f6d": "Mark flies in, says why it helps and gives a reward.",
       "langs": "In development",
-      "price": "First rooms free"
+      "price": "3 rooms free, then a subscription"
     },
     "uk": {
       "name": "Дім Марка",
@@ -45,7 +45,7 @@
       "f5t": "Було — стало", "f5d": "Дитина бачить, як кімната стала чистою й затишною.",
       "f6t": "Марк пишається", "f6d": "Марк прилітає, розповідає, чим це корисно, і дарує нагороду.",
       "langs": "У розробці",
-      "price": "Перші кімнати — безкоштовно"
+      "price": "3 кімнати безкоштовно, далі — підписка"
     },
     "ru": {
       "name": "Дом Марка",
@@ -60,7 +60,7 @@
       "f5t": "Было — стало", "f5d": "Ребёнок видит, как комната стала чистой и уютной.",
       "f6t": "Марк гордится", "f6d": "Марк прилетает, рассказывает, чем это полезно, и дарит награду.",
       "langs": "В разработке",
-      "price": "Первые комнаты — бесплатно"
+      "price": "3 комнаты бесплатно, дальше — подписка"
     },
     "sk": {
       "name": "Markov domček",
@@ -75,7 +75,7 @@
       "f5t": "Predtým a potom", "f5d": "Dieťa vidí, ako je izba zrazu čistá a útulná.",
       "f6t": "Mark je hrdý", "f6d": "Mark priletí, povie, prečo to pomáha, a dá odmenu.",
       "langs": "Vo vývoji",
-      "price": "Prvé izby zadarmo"
+      "price": "3 izby zadarmo, potom predplatné"
     }
   }
 }

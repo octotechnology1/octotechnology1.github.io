@@ -30,7 +30,7 @@
       "f5t": "Nothing can go wrong", "f5d": "No losing, no timers and no “wrong” — only “not yet”.",
       "f6t": "16 languages", "f6d": "Mark's warm voice gives a hint in your child's language.",
       "langs": "16, with voice",
-      "price": "First levels free"
+      "price": "5 levels free, then a subscription"
     },
     "uk": {
       "name": "Гараж Марка",
@@ -45,7 +45,7 @@
       "f5t": "Тут усе вийде", "f5d": "Без програшів, таймерів і «неправильно» — лише «ще трішки».",
       "f6t": "16 мов", "f6d": "Теплий голос Марка підказує рідною мовою дитини.",
       "langs": "16, з голосом",
-      "price": "Перші рівні — безкоштовно"
+      "price": "5 рівнів безкоштовно, далі — підписка"
     },
     "ru": {
       "name": "Гараж Марка",
@@ -60,7 +60,7 @@
       "f5t": "Здесь всё получится", "f5d": "Без проигрышей, таймеров и «неправильно» — только «ещё чуть-чуть».",
       "f6t": "16 языков", "f6d": "Тёплый голос Марка подсказывает на родном языке ребёнка.",
       "langs": "16, с голосом",
-      "price": "Первые уровни — бесплатно"
+      "price": "5 уровней бесплатно, дальше — подписка"
     },
     "sk": {
       "name": "Markova garáž",
@@ -75,7 +75,7 @@
       "f5t": "Všetko sa podarí", "f5d": "Žiadne prehry, časomiery ani „zle“ — iba „ešte kúsok“.",
       "f6t": "16 jazykov", "f6d": "Markov milý hlas poradí v jazyku dieťaťa.",
       "langs": "16, s hlasom",
-      "price": "Prvé úrovne zadarmo"
+      "price": "5 úrovní zadarmo, potom predplatné"
     }
   }
 }
