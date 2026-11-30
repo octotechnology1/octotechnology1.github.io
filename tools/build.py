@@ -278,6 +278,9 @@ def appstore_button(a):
     if a.get("appstore_live") and a.get("appstore"):
         return (f'<a class="store-btn" href="{esc(a["appstore"])}" target="_blank" rel="noopener">{APPLE_ICON}'
                 f'<span><small>Download on the</small>App Store</span></a>')
+    if a.get("appstore_live"):   # в App Store, но адрес (apple_id) ещё не вписан: значок без ссылки, не битая ссылка
+        return (f'<span class="store-btn">{APPLE_ICON}'
+                f'<span><small>Download on the</small>App Store</span></span>')
     return (f'<span class="store-btn off">{APPLE_ICON}<span><small>iPhone · iPad</small>'
             f'<span data-i18n="app.appstore_soon">{{{{app.appstore_soon}}}}</span></span></span>')
 
@@ -288,7 +291,7 @@ def app_cards(apps, root):
         k = f"apps.{a['slug']}"
         th = a["theme"]
         extra = ""
-        if a.get("test_url"):
+        if a.get("test_url") and a.get("status") == "testing":
             extra += f'<a class="btn btn-ghost btn-sm" href="{esc(a["test_url"])}" target="_blank" rel="noopener" data-i18n="apps.test">{{{{apps.test}}}}</a>'
         out.append(f'''          <article class="app-card" style="--app-a:{th["a"]};--app-b:{th["b"]}">
             <div class="app-card-art"><img src="{root}apps/{a["slug"]}/media/feature.webp" alt="" width="1024" height="500" loading="lazy">{status_chip(a)}</div>
@@ -403,7 +406,7 @@ def build_app(d, a, apps):
     header, footer = chrome(d, root, root + "index.html")
 
     stores = [play_button(a)]
-    if a.get("test_url"):
+    if a.get("test_url") and a.get("status") == "testing":
         stores.append(f'<a class="btn btn-ghost btn-sm" href="{esc(a["test_url"])}" target="_blank" rel="noopener" data-i18n="apps.test">{{{{apps.test}}}}</a>')
     if a.get("website"):
         stores.append(f'<a class="btn btn-ghost btn-sm" href="{esc(a["website"])}" target="_blank" rel="noopener" data-i18n="app.site">{{{{app.site}}}}</a>')
@@ -462,7 +465,7 @@ def build_app(d, a, apps):
         for o in apps if o["slug"] != slug)
 
     dev_note = ""
-    if a["status"] == "dev" or not m["shots"]:
+    if a["status"] == "dev":   # «скриншоты появятся» — только у игры в разработке
         dev_note = '        <p class="dev-note" data-i18n="app.dev_note">{{app.dev_note}}</p>'
 
     cats_layer, series = "", ""
