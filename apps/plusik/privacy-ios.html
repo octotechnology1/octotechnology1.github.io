@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/style.css?v=202612160007">
+  <link rel="stylesheet" href="../../css/style.css?v=202612171422">
 
 </head>
 <body style="--app-a:#3d7bf0;--app-b:#dcebff;--app-ink:#1f4fa8">
@@ -38,7 +38,7 @@
 
   <header class="site-header">
     <a class="logo" href="../../index.html" aria-label="OctoTechnology">
-      <img src="../../assets/brand/octo.webp?v=202612160007" alt="" class="logo-icon" width="40" height="40">
+      <img src="../../assets/brand/octo.webp?v=202612171422" alt="" class="logo-icon" width="40" height="40">
       <span class="logo-text">Octo<em>Technology</em></span>
     </a>
     <nav class="main-nav" id="main-nav" aria-label="Menu">
@@ -79,66 +79,74 @@
       <!-- Текст політики скопійовано без змін з оригінальної сторінки (джерело: content/policies/plusik-ios.html) -->
       <article class="policy">
 <h2>Plusik — Privacy Policy</h2>
-<p>Last updated: 15 December 2026 · Developer: Octo Technology</p>
+<p>Last updated: 17 December 2026 · Developer: Octo Technology</p>
 <nav><a href="#en">English</a><a href="#sk">Slovensky</a><a href="#uk">Українська</a><a href="#ru">Русский</a></nav>
 <h2 id="en">English</h2>
-<p><b>Short version: Plusik collects nothing. Everything you enter stays on your phone.</b></p>
 <ul>
-<li><b>What is stored.</b> Child's name and birth date, temperatures, symptoms, medicines, doses and notes you enter. They are saved in a file inside the app on your device.</li>
-<li><b>What is sent.</b> Nothing. Plusik has no accounts, no servers, no advertising, no analytics and no tracking. The app works without internet.</li>
-<li><b>Camera and photos.</b> Used only when you scan a medicine package. Text is recognised on the device; the photo is not saved or sent anywhere.</li>
+<li><b>Short version.</b> Plusik has no ads, no analytics and no tracking. Your diary is stored on your phone. Only if you turn on <i>Family sharing</i> do your entries travel — encrypted on your phone so that only your family's phones can read them.</li>
+<li><b>What is stored on your phone.</b> Child's name, photo and birth date, temperatures, symptoms, medicines, doses, visits and notes you enter. They are saved in a file inside the app.</li>
+<li><b>Family sharing (optional, off by default).</b> If you invite your family or join by an invitation, Plusik encrypts every entry and the child's photo on your phone with AES-256-GCM. The key is only inside the invitation you share; we and Google never have it. The encrypted records are stored in Google Firebase (Cloud Firestore, region europe-west3, Frankfurt, EU). For sign-in, the phone gets an anonymous Firebase ID — no name, e-mail or phone number. Outside the encryption, the cloud only sees technical data: the anonymous ID, the time of each record and the network (IP) address of the request, which Google processes to deliver the service.</li>
+<li><b>Who processes the data.</b> Octo Technology (the developer) is responsible for the app. Google Ireland Ltd. (Firebase) stores the encrypted family records as our processor under the Google Cloud Data Processing Addendum. No one else receives data. We cannot read your family diary.</li>
+<li><b>Legal basis (GDPR).</b> Data on your phone is not sent to us. For family sharing, the basis is your explicit consent (Art. 6(1)(a) and 9(2)(a) GDPR), given when you turn it on. You can withdraw it at any time by leaving the family or deleting the diary from the cloud.</li>
+<li><b>How long and how to delete.</b> Settings → Family sharing → “Delete diary from the cloud” removes all records, photos and members of your family from the cloud immediately. “Leave family” removes your phone; when the last member leaves, the shared diary is deleted. In both cases the anonymous sign-in of the phone is deleted too. Settings → “Delete all data” deletes everything on the phone. The diary on your phone stays until you delete it or the app.</li>
+<li><b>Camera and photos.</b> Used when you scan a medicine package or pick a child photo. Package text is recognised on the device; that photo is not saved or sent. The child photo stays on the phone and is shared (encrypted) only with family sharing.</li>
 <li><b>Notifications.</b> Reminders are scheduled locally on your phone.</li>
-<li><b>On-device copies.</b> To protect your records from loss, Plusik keeps a few automatic copies inside the app and one in the iPhone Keychain. They never leave your device (except inside your own iCloud Backup).</li>
-<li><b>Apple Watch.</b> If you use the Plusik watch app, the diary is sent directly from your iPhone to your paired Apple Watch over Apple's WatchConnectivity. No other device or server receives it.</li>
-<li><b>Backups.</b> If you choose “Save backup”, Plusik creates a file and you decide where to put it (Files, iCloud Drive, a messenger). If iCloud Backup is on for your iPhone, Apple includes the app's data in it under Apple's terms.</li>
-<li><b>Deleting data.</b> Settings → “Delete all data”, or delete the app.</li>
-<li><b>Children.</b> The app is used by parents to record information about their child. We receive no information about you or your child.</li>
-<li><b>Not medical advice.</b> Plusik is a diary and reminder tool. It does not diagnose or recommend doses.</li>
+<li><b>On-device copies and backups.</b> Plusik keeps a few automatic copies inside the app and one in the iPhone Keychain to protect records from loss. “Save backup” creates a file and you decide where to put it. If iCloud Backup is on, Apple includes the app's data under Apple's terms.</li>
+<li><b>Apple Watch.</b> The diary is sent directly from your iPhone to your paired Apple Watch over Apple's WatchConnectivity.</li>
+<li><b>Children.</b> Plusik is used by parents and carers to record information about their child. It is not directed at children.</li>
+<li><b>Your rights.</b> You can access, correct and delete your data in the app and withdraw consent at any time. You may also complain to a supervisory authority; in Slovakia it is the Office for Personal Data Protection (dataprotection.gov.sk).</li>
+<li><b>Not medical advice.</b> Plusik is a diary and reminder tool, not a medical device. It does not diagnose or recommend doses.</li>
 <li><b>Contact.</b> <a href="mailto:octo.technology.dev@gmail.com?subject=Plusik">octo.technology.dev@gmail.com</a></li>
 </ul>
 <h2 id="sk">Slovensky</h2>
-<p><b>Stručne: Plusik nič nezbiera. Všetko, čo zadáte, zostáva vo vašom telefóne.</b></p>
 <ul>
-<li><b>Čo sa ukladá.</b> Meno a dátum narodenia dieťaťa, teploty, príznaky, lieky, dávky a poznámky, ktoré zadáte — v súbore aplikácie vo vašom zariadení.</li>
-<li><b>Čo sa odosiela.</b> Nič. Žiadne účty, servery, reklama, analytika ani sledovanie. Aplikácia funguje bez internetu.</li>
-<li><b>Fotoaparát a fotky.</b> Iba pri skenovaní balenia lieku. Text sa rozpozná v zariadení, fotka sa neukladá ani neodosiela.</li>
+<li><b>Stručne.</b> Plusik nemá reklamy, analytiku ani sledovanie. Denník sa ukladá vo vašom telefóne. Iba ak zapnete <i>Rodinný prístup</i>, záznamy putujú ďalej — zašifrované v telefóne tak, že ich prečítajú len telefóny vašej rodiny.</li>
+<li><b>Čo sa ukladá v telefóne.</b> Meno, fotka a dátum narodenia dieťaťa, teploty, príznaky, lieky, dávky, návštevy lekára a poznámky, ktoré zadáte — v súbore aplikácie.</li>
+<li><b>Rodinný prístup (voliteľný, predvolene vypnutý).</b> Ak pozvete rodinu alebo sa pripojíte cez pozvánku, Plusik zašifruje každý záznam aj fotku dieťaťa v telefóne (AES-256-GCM). Kľúč je iba v pozvánke, ktorú pošlete; my ani Google ho nemáme. Zašifrované záznamy sa ukladajú v Google Firebase (Cloud Firestore, región europe-west3, Frankfurt, EÚ). Na prihlásenie dostane telefón anonymné Firebase ID — bez mena, e-mailu či telefónneho čísla. Mimo šifrovania cloud vidí len technické údaje: anonymné ID, čas záznamu a sieťovú (IP) adresu požiadavky, ktorú Google spracúva na poskytnutie služby.</li>
+<li><b>Kto údaje spracúva.</b> Za aplikáciu zodpovedá Octo Technology (vývojár). Google Ireland Ltd. (Firebase) uchováva zašifrované rodinné záznamy ako náš sprostredkovateľ podľa Google Cloud Data Processing Addendum. Nikto iný údaje nedostane. Váš rodinný denník nevieme prečítať.</li>
+<li><b>Právny základ (GDPR).</b> Údaje v telefóne sa k nám neposielajú. Pri rodinnom prístupe je základom váš výslovný súhlas (čl. 6 ods. 1 písm. a) a čl. 9 ods. 2 písm. a) GDPR), ktorý dávate jeho zapnutím. Kedykoľvek ho odvoláte odchodom z rodiny alebo vymazaním denníka z cloudu.</li>
+<li><b>Ako dlho a ako vymazať.</b> Nastavenia → Rodinný prístup → „Vymazať denník z cloudu“ okamžite odstráni z cloudu všetky záznamy, fotky a členov rodiny. „Odísť z rodiny“ odstráni váš telefón; keď odíde posledný člen, spoločný denník sa vymaže. V oboch prípadoch sa vymaže aj anonymné prihlásenie telefónu. Nastavenia → „Vymazať všetky údaje“ vymaže všetko v telefóne.</li>
+<li><b>Fotoaparát a fotky.</b> Pri skenovaní balenia lieku alebo výbere fotky dieťaťa. Text balenia sa rozpozná v zariadení, tá fotka sa neukladá ani neodosiela. Fotka dieťaťa zostáva v telefóne a zdieľa sa (zašifrovaná) len pri rodinnom prístupe.</li>
 <li><b>Upozornenia.</b> Pripomienky sa plánujú lokálne v telefóne.</li>
-<li><b>Kópie v zariadení.</b> Aby sa záznamy nestratili, Plusik uchováva niekoľko automatických kópií v aplikácii a jednu v Kľúčenke iPhonu. Zariadenie neopúšťajú (okrem vašej vlastnej zálohy iCloud).</li>
-<li><b>Apple Watch.</b> Ak používate aplikáciu Plusik na hodinkách, denník sa posiela priamo z iPhonu do spárovaných Apple Watch cez Apple WatchConnectivity. Žiadne iné zariadenie ani server ho nedostane.</li>
-<li><b>Deti.</b> Aplikáciu používajú rodičia na záznamy o svojom dieťati. Nedostávame žiadne informácie o vás ani o vašom dieťati.</li>
-<li><b>Zálohy.</b> „Uložiť zálohu“ vytvorí súbor a vy rozhodnete, kam ho uložíte. Ak máte zapnutú zálohu iCloud, Apple do nej zahrnie aj údaje aplikácie podľa svojich podmienok.</li>
-<li><b>Vymazanie.</b> Nastavenia → „Vymazať všetky údaje“ alebo odinštalovanie aplikácie.</li>
-<li><b>Nie je to lekárska rada.</b> Plusik je denník a pripomienky, nestanovuje diagnózy ani dávky.</li>
+<li><b>Kópie a zálohy.</b> Plusik uchováva niekoľko automatických kópií v aplikácii a jednu v Kľúčenke iPhonu. „Uložiť zálohu“ vytvorí súbor a vy rozhodnete, kam ho uložíte. Ak máte zapnutú zálohu iCloud, Apple do nej zahrnie údaje aplikácie podľa svojich podmienok.</li>
+<li><b>Apple Watch.</b> Denník sa posiela priamo z iPhonu do spárovaných Apple Watch cez Apple WatchConnectivity.</li>
+<li><b>Deti.</b> Plusik používajú rodičia a opatrovatelia na záznamy o svojom dieťati. Nie je určený deťom.</li>
+<li><b>Vaše práva.</b> Údaje môžete v aplikácii zobraziť, opraviť a vymazať a súhlas kedykoľvek odvolať. Môžete podať sťažnosť Úradu na ochranu osobných údajov SR (dataprotection.gov.sk).</li>
+<li><b>Nie je to lekárska rada.</b> Plusik je denník a pripomienky, nie zdravotnícka pomôcka. Nestanovuje diagnózy ani dávky.</li>
 <li><b>Kontakt.</b> <a href="mailto:octo.technology.dev@gmail.com?subject=Plusik">octo.technology.dev@gmail.com</a></li>
 </ul>
 <h2 id="uk">Українська</h2>
-<p><b>Коротко: Plusik нічого не збирає. Усе, що ви вводите, залишається на вашому телефоні.</b></p>
 <ul>
-<li><b>Що зберігається.</b> Ім'я та дата народження дитини, температура, симптоми, ліки, прийоми й нотатки — у файлі застосунку на вашому пристрої.</li>
-<li><b>Що надсилається.</b> Нічого. Немає акаунтів, серверів, реклами, аналітики чи відстеження. Застосунок працює без інтернету.</li>
-<li><b>Камера й фото.</b> Лише коли ви скануєте упаковку ліків. Текст розпізнається на пристрої, фото не зберігається й нікуди не надсилається.</li>
+<li><b>Коротко.</b> У Plusik немає реклами, аналітики й відстеження. Щоденник зберігається на вашому телефоні. Лише якщо ви ввімкнете <i>Сімейний доступ</i>, записи передаються далі — зашифровані на телефоні так, що прочитати їх можуть лише телефони вашої сім'ї.</li>
+<li><b>Що зберігається на телефоні.</b> Ім'я, фото й дата народження дитини, температура, симптоми, ліки, дози, візити до лікаря й нотатки, які ви вводите, — у файлі застосунку.</li>
+<li><b>Сімейний доступ (за бажанням, типово вимкнений).</b> Якщо ви запрошуєте близьких або приєднуєтеся за запрошенням, Plusik шифрує кожен запис і фото дитини на телефоні (AES-256-GCM). Ключ є лише в запрошенні, яке ви надсилаєте; ні ми, ні Google його не маємо. Зашифровані записи зберігаються в Google Firebase (Cloud Firestore, регіон europe-west3, Франкфурт, ЄС). Для входу телефон отримує анонімний Firebase ID — без імені, e-mail чи номера телефону. Поза шифруванням хмара бачить лише технічні дані: анонімний ID, час запису й мережеву (IP) адресу запиту, яку Google обробляє, щоб надати послугу.</li>
+<li><b>Хто обробляє дані.</b> За застосунок відповідає Octo Technology (розробник). Google Ireland Ltd. (Firebase) зберігає зашифровані сімейні записи як наш обробник за Google Cloud Data Processing Addendum. Більше ніхто даних не отримує. Ми не можемо прочитати ваш сімейний щоденник.</li>
+<li><b>Правова підстава (GDPR).</b> Дані на телефоні нам не надсилаються. Для сімейного доступу підстава — ваша явна згода (ст. 6(1)(a) і 9(2)(a) GDPR), яку ви даєте, вмикаючи його. Ви можете відкликати її будь-коли, вийшовши із сім'ї або видаливши щоденник з хмари.</li>
+<li><b>Скільки зберігається й як видалити.</b> Параметри → Сімейний доступ → «Видалити щоденник з хмари» одразу видаляє з хмари всі записи, фото й учасників сім'ї. «Вийти із сім'ї» прибирає ваш телефон; коли виходить останній учасник, спільний щоденник видаляється. В обох випадках видаляється й анонімний вхід телефона. Параметри → «Видалити всі дані» стирає все на телефоні.</li>
+<li><b>Камера й фото.</b> Коли ви скануєте упаковку ліків або обираєте фото дитини. Текст упаковки розпізнається на пристрої, це фото не зберігається й не надсилається. Фото дитини лишається на телефоні й передається (зашифрованим) лише при сімейному доступі.</li>
 <li><b>Сповіщення.</b> Нагадування плануються локально на телефоні.</li>
-<li><b>Копії на пристрої.</b> Щоб записи не загубилися, Plusik зберігає кілька автоматичних копій у застосунку й одну в Зв'язці ключів iPhone. Вони не залишають пристрій (крім вашої власної резервної копії iCloud).</li>
-<li><b>Apple Watch.</b> Якщо ви користуєтеся Plusik на годиннику, щоденник передається безпосередньо з iPhone на ваш Apple Watch через Apple WatchConnectivity. Жоден інший пристрій чи сервер його не отримує.</li>
-<li><b>Діти.</b> Застосунком користуються батьки, щоб вести записи про свою дитину. Ми не отримуємо жодної інформації ні про вас, ні про дитину.</li>
-<li><b>Резервні копії.</b> «Зберегти копію» створює файл, і ви самі вирішуєте, куди його покласти. Якщо на iPhone увімкнено резервне копіювання iCloud, Apple включає туди й дані застосунку за своїми умовами.</li>
-<li><b>Видалення.</b> Параметри → «Видалити всі дані» або видалення застосунку.</li>
-<li><b>Це не медична порада.</b> Plusik — щоденник і нагадування, він не ставить діагнозів і не підбирає дози.</li>
+<li><b>Копії й резервні копії.</b> Plusik зберігає кілька автоматичних копій у застосунку й одну у Зв'язці ключів iPhone. «Зберегти копію» створює файл, і ви вирішуєте, куди його покласти. Якщо ввімкнено резервне копіювання iCloud, Apple включає туди дані застосунку за своїми умовами.</li>
+<li><b>Apple Watch.</b> Щоденник передається напряму з iPhone на спарений Apple Watch через Apple WatchConnectivity.</li>
+<li><b>Діти.</b> Plusik використовують батьки й опікуни, щоб записувати дані про свою дитину. Застосунок не призначений для дітей.</li>
+<li><b>Ваші права.</b> Ви можете переглядати, виправляти й видаляти дані в застосунку та будь-коли відкликати згоду. Також можна поскаржитися до наглядового органу; у Словаччині це Úrad na ochranu osobných údajov SR (dataprotection.gov.sk).</li>
+<li><b>Це не медична порада.</b> Plusik — щоденник і нагадування, а не медичний виріб. Він не ставить діагнозів і не підбирає дози.</li>
 <li><b>Контакт.</b> <a href="mailto:octo.technology.dev@gmail.com?subject=Plusik">octo.technology.dev@gmail.com</a></li>
 </ul>
 <h2 id="ru">Русский</h2>
-<p><b>Коротко: Plusik ничего не собирает. Всё, что вы вводите, остаётся на вашем телефоне.</b></p>
 <ul>
-<li><b>Что хранится.</b> Имя и дата рождения ребёнка, температура, симптомы, лекарства, приёмы и заметки — в файле приложения на вашем устройстве.</li>
-<li><b>Что отправляется.</b> Ничего. Нет аккаунтов, серверов, рекламы, аналитики и отслеживания. Приложение работает без интернета.</li>
-<li><b>Камера и фото.</b> Только когда вы сканируете упаковку лекарства. Текст распознаётся на устройстве, фото не сохраняется и никуда не отправляется.</li>
+<li><b>Коротко.</b> В Plusik нет рекламы, аналитики и отслеживания. Дневник хранится на вашем телефоне. Только если вы включите <i>Семейный доступ</i>, записи передаются дальше — зашифрованными на телефоне так, что прочитать их могут лишь телефоны вашей семьи.</li>
+<li><b>Что хранится на телефоне.</b> Имя, фото и дата рождения ребёнка, температура, симптомы, лекарства, дозы, визиты к врачу и заметки, которые вы вводите, — в файле приложения.</li>
+<li><b>Семейный доступ (по желанию, по умолчанию выключен).</b> Если вы приглашаете близких или присоединяетесь по приглашению, Plusik шифрует каждую запись и фото ребёнка на телефоне (AES-256-GCM). Ключ есть только в приглашении, которое вы отправляете; ни у нас, ни у Google его нет. Зашифрованные записи хранятся в Google Firebase (Cloud Firestore, регион europe-west3, Франкфурт, ЕС). Для входа телефон получает анонимный Firebase ID — без имени, e-mail или номера телефона. Вне шифрования облако видит только технические данные: анонимный ID, время записи и сетевой (IP) адрес запроса, который Google обрабатывает, чтобы оказать услугу.</li>
+<li><b>Кто обрабатывает данные.</b> За приложение отвечает Octo Technology (разработчик). Google Ireland Ltd. (Firebase) хранит зашифрованные семейные записи как наш обработчик по Google Cloud Data Processing Addendum. Больше никто данных не получает. Мы не можем прочитать ваш семейный дневник.</li>
+<li><b>Правовое основание (GDPR).</b> Данные на телефоне нам не отправляются. Для семейного доступа основание — ваше явное согласие (ст. 6(1)(a) и 9(2)(a) GDPR), которое вы даёте, включая его. Вы можете отозвать его в любой момент, выйдя из семьи или удалив дневник из облака.</li>
+<li><b>Сколько хранится и как удалить.</b> Параметры → Семейный доступ → «Удалить дневник из облака» сразу удаляет из облака все записи, фото и участников семьи. «Выйти из семьи» убирает ваш телефон; когда выходит последний участник, общий дневник удаляется. В обоих случаях удаляется и анонимный вход телефона. Параметры → «Удалить все данные» стирает всё на телефоне.</li>
+<li><b>Камера и фото.</b> Когда вы сканируете упаковку лекарства или выбираете фото ребёнка. Текст упаковки распознаётся на устройстве, это фото не сохраняется и не отправляется. Фото ребёнка остаётся на телефоне и передаётся (зашифрованным) только при семейном доступе.</li>
 <li><b>Уведомления.</b> Напоминания планируются локально на телефоне.</li>
-<li><b>Копии на устройстве.</b> Чтобы записи не потерялись, Plusik хранит несколько автоматических копий в приложении и одну в Связке ключей iPhone. Они не покидают устройство (кроме вашей собственной резервной копии iCloud).</li>
-<li><b>Apple Watch.</b> Если вы пользуетесь Plusik на часах, дневник передаётся напрямую с iPhone на ваши Apple Watch через Apple WatchConnectivity. Никакое другое устройство или сервер его не получает.</li>
-<li><b>Дети.</b> Приложением пользуются родители, чтобы вести записи о своём ребёнке. Мы не получаем никакой информации ни о вас, ни о ребёнке.</li>
-<li><b>Резервные копии.</b> «Сохранить копию» создаёт файл, и вы сами решаете, куда его положить. Если на iPhone включено резервное копирование iCloud, Apple включает туда и данные приложения по своим условиям.</li>
-<li><b>Удаление.</b> Параметры → «Удалить все данные» или удаление приложения.</li>
-<li><b>Это не медицинский совет.</b> Plusik — дневник и напоминания, он не ставит диагнозов и не подбирает дозы.</li>
+<li><b>Копии и резервные копии.</b> Plusik хранит несколько автоматических копий в приложении и одну в Связке ключей iPhone. «Сохранить копию» создаёт файл, и вы решаете, куда его положить. Если включено резервное копирование iCloud, Apple включает туда данные приложения по своим условиям.</li>
+<li><b>Apple Watch.</b> Дневник передаётся напрямую с iPhone на сопряжённые Apple Watch через Apple WatchConnectivity.</li>
+<li><b>Дети.</b> Plusik используют родители и опекуны, чтобы записывать данные о своём ребёнке. Приложение не предназначено для детей.</li>
+<li><b>Ваши права.</b> Вы можете просматривать, исправлять и удалять данные в приложении и в любой момент отозвать согласие. Также можно пожаловаться в надзорный орган; в Словакии это Úrad na ochranu osobných údajov SR (dataprotection.gov.sk).</li>
+<li><b>Это не медицинский совет.</b> Plusik — дневник и напоминания, а не медицинское изделие. Он не ставит диагнозов и не подбирает дозы.</li>
 <li><b>Контакт.</b> <a href="mailto:octo.technology.dev@gmail.com?subject=Plusik">octo.technology.dev@gmail.com</a></li>
 </ul>
       </article>
@@ -148,7 +156,7 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-brand">
-        <img src="../../assets/brand/octo.webp?v=202612160007" alt="" width="46" height="46">
+        <img src="../../assets/brand/octo.webp?v=202612171422" alt="" width="46" height="46">
         <div>
           <span class="logo-text">Octo<em>Technology</em></span>
           <p data-i18n="footer.tag">A studio of kind apps for children 🐙</p>
@@ -163,8 +171,8 @@
     </div>
   </footer>
 
-  <script src="../../js/i18n.js?v=202612160007"></script>
-  <script src="../../js/main.js?v=202612160007"></script>
+  <script src="../../js/i18n.js?v=202612171422"></script>
+  <script src="../../js/main.js?v=202612171422"></script>
 
 </body>
 </html>
