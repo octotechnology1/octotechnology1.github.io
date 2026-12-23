@@ -49,8 +49,8 @@
       "f5d": "Allergies and conditions — Plusik warns if a medicine doesn't fit.",
       "f6t": "Apple Watch",
       "f6d": "Temperature, drinks and doses from your wrist.",
-      "langs": "English, Українська, Русский, Slovenčina",
-      "price": "Free"
+      "langs": "17 languages",
+      "price": "Core features free; extras need Plus after 7 days"
     },
     "uk": {
       "name": "Plusik",
@@ -70,8 +70,8 @@
       "f5d": "Алергії й хвороби — Plusik попередить, якщо ліки не підходять.",
       "f6t": "Apple Watch",
       "f6d": "Температура, пиття й прийоми — з годинника.",
-      "langs": "Українська, English, Русский, Slovenčina",
-      "price": "Безкоштовно"
+      "langs": "17 мов",
+      "price": "Основне безкоштовно, додаткове — з Plus після 7 днів"
     },
     "ru": {
       "name": "Plusik",
@@ -91,8 +91,8 @@
       "f5d": "Аллергии и болезни — Plusik предупредит, если лекарство не подходит.",
       "f6t": "Apple Watch",
       "f6d": "Температура, питьё и приёмы — с часов.",
-      "langs": "Русский, Українська, English, Slovenčina",
-      "price": "Бесплатно"
+      "langs": "17 языков",
+      "price": "Основное бесплатно, дополнительное — с Plus после 7 дней"
     },
     "sk": {
       "name": "Plusik",
@@ -112,8 +112,8 @@
       "f5d": "Alergie a choroby — Plusik upozorní na nevhodný liek.",
       "f6t": "Apple Watch",
       "f6d": "Teplota, pitie a dávky z hodiniek.",
-      "langs": "Slovenčina, English, Українська, Русский",
-      "price": "Zadarmo"
+      "langs": "17 jazykov",
+      "price": "Základ zadarmo, doplnky s Plus po 7 dňoch"
     }
   }
 }
