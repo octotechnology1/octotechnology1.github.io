@@ -16,7 +16,7 @@ Content lives in:
   apps/<slug>/media/            — icons, covers, screenshots, video (tools/import_media.py)
   content/showreel.json         — chapters of the showreel (tools/import_media.py)
 
-Needs: Python 3.10+, beautifulsoup4.
+Needs: Python 3.12+, beautifulsoup4.
 """
 import html
 import json
@@ -33,6 +33,7 @@ SITE_URL = "https://octotechnology1.github.io/"   # change here if the site move
 OG_DIMS = ('  <meta property="og:image:width" content="1200">\n'
            '  <meta property="og:image:height" content="630">\n'
            '  <meta property="og:image:alt" content="OctoTechnology: the cyan octopus on the letter O">\n')   # только для обложки студии
+APPSTORE_IN_EU = False   # игры ещё не продаются в App Store стран ЕС: под кнопками честная подпись; станет True — подпись исчезнет
 LANGS = ["en", "uk", "ru", "sk"]
 DEFAULT = "en"
 FEATURES = 6
@@ -479,15 +480,19 @@ def build_app(d, a, apps):
                       f'  </div>')
         series = ('<p class="app-series"><a href="../../index.html#mark" data-i18n="series.mark">{{series.mark}}</a></p>')
     url = SITE_URL + f"apps/{slug}/"
-    # Smart App Banner у Safari на iPhone/iPad — з'явиться сам, щойно в JSON буде apple_id
-    smart = f'  <meta name="apple-itunes-app" content="app-id={esc(a["apple_id"])}">\n' if a.get("apple_id") else ""
+    # Smart App Banner у Safari на iPhone/iPad — лише коли застосунок уже в App Store (apple_id є і в тих, що ще в TestFlight)
+    smart = f'  <meta name="apple-itunes-app" content="app-id={esc(a["apple_id"])}">\n' if a.get("apple_id") and a.get("appstore_live") else ""
+    mark_img = f'<img class="app-hero-mark" src="media/{m["mark"]}" alt="">' if m.get("mark") else ""   # без кота — без картинки
+    eu_note = ""
+    if a.get("appstore_live") and not APPSTORE_IN_EU:
+        eu_note = '<p class="store-note" data-i18n="app.appstore_eu">{{app.appstore_eu}}</p>'
     v = {
         "head": head(d, root, f"{k}.page_title", f"{k}.tagline", url, SITE_URL + f"apps/{slug}/media/icon-512.png",
                      th["b"], extra=smart),
         "header": header, "footer": footer,
         "theme_style": f"--app-a:{th['a']};--app-b:{th['b']};--app-ink:{th['ink']}",
         "status_chip": status_chip(a), "age": esc(a["age"]), "store_buttons": "\n".join("            " + s for s in stores),
-        "mark_file": m.get("mark") or "mark.webp", "features": "\n".join(feats),
+        "mark_img": mark_img, "eu_note": eu_note, "features": "\n".join(feats),
         "shots_section": shots, "video_section": video, "policy_cards": "\n".join(cards), "others": others,
         "dev_note": dev_note, "cats_layer": cats_layer, "series": series,
     }

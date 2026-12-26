@@ -445,6 +445,7 @@ h3 { font-size: 19px; font-weight: 800; margin-bottom: 8px; line-height: 1.3; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 22px; }
 .chip { background: rgba(255,255,255,.85); border: 1px solid #fff; font-weight: 800; font-size: 13.5px; padding: 6px 14px; border-radius: 999px; box-shadow: var(--shadow-soft); color: var(--ink-soft); }
 .store-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.store-note { margin: 10px 0 0; font-size: 14px; color: var(--ink-soft); }
 .app-hero-art { position: relative; }
 .app-hero-art .frame {
   border-radius: 26px; overflow: hidden; border: 6px solid #fff; box-shadow: 0 26px 50px rgba(30,42,60,.28);

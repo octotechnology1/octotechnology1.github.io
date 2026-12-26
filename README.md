@@ -19,7 +19,7 @@
 `index.html`, `apps/*/index.html` і сторінки політик не редагувати (перезапишуться).
 
 ```
-python tools/build.py              # зібрати сайт (потрібен beautifulsoup4)
+python tools/build.py              # зібрати сайт (потрібні Python 3.12+ і beautifulsoup4)
 python .claude/serve.py 8090       # подивитися локально: http://localhost:8090/ (з Range — відео перемотується;
                                    # python -m http.server цього не вміє)
 ```
