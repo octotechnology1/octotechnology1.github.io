@@ -282,7 +282,7 @@ def appstore_button(a):
     if a.get("appstore_live"):   # в App Store, но адрес (apple_id) ещё не вписан: значок без ссылки, не битая ссылка
         return (f'<span class="store-btn">{APPLE_ICON}'
                 f'<span><small>Download on the</small>App Store</span></span>')
-    return (f'<span class="store-btn off">{APPLE_ICON}<span><small>iPhone · iPad</small>'
+    return (f'<span class="store-btn off">{APPLE_ICON}<span><small>{esc(a.get("ios_devices", "iPhone · iPad"))}</small>'
             f'<span data-i18n="app.appstore_soon">{{{{app.appstore_soon}}}}</span></span></span>')
 
 
@@ -496,7 +496,11 @@ def build_app(d, a, apps):
         "shots_section": shots, "video_section": video, "policy_cards": "\n".join(cards), "others": others,
         "dev_note": dev_note, "cats_layer": cats_layer, "series": series,
     }
-    write(f"apps/{slug}/index.html", render(read(TPL / "app.html"), d, v, slug=slug))
+    tpl = read(TPL / "app.html")
+    if a.get("ios_devices") == "iPhone":   # только iPhone: подписи без iPad
+        tpl = tpl.replace("app.f_platforms_v", "app.f_platforms_phone").replace("app.privacy_lead", "app.privacy_lead_phone")
+        v["policy_cards"] = v["policy_cards"].replace("policy.ios", "policy.ios_phone")
+    write(f"apps/{slug}/index.html", render(tpl, d, v, slug=slug))
 
     # policy pages
     for kind in ("android", "ios"):

@@ -9,6 +9,7 @@
   "appstore": null,
   "appstore_live": false,
   "ios_status": "testing",
+  "ios_devices": "iPhone",
   "apple_id": "6847781235",
   "website": null,
   "theme": {
