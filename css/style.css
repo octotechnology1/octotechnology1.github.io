@@ -636,3 +636,37 @@ h3 { font-size: 19px; font-weight: 800; margin-bottom: 8px; line-height: 1.3; }
   .shelf-track { animation: none; }
   .shelf-set + .shelf-set { display: none; }
 }
+
+/* ═══════════ Сайт Марка: герой, YouTube, хто створює ═══════════ */
+.octo-hero.mark-hero { width: 250px; filter: drop-shadow(0 18px 24px rgba(143,69,8,.25)); }
+.logo[aria-label="Mark the Cat"] .logo-text { color: #8f4508; }
+.logo[aria-label="Mark the Cat"] .logo-text em { color: inherit; }
+.logo-text { white-space: pre; }
+.yt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.yt-card { display: flex; flex-direction: column; align-items: center; text-align: center; text-decoration: none; color: inherit;
+  background: #fff; border-radius: var(--radius); overflow: hidden; padding-bottom: 24px; box-shadow: var(--shadow-soft); transition: transform .25s ease, box-shadow .25s ease; }
+.yt-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+.yt-art { position: relative; width: 100%; height: 190px; margin-bottom: 18px; background: #ffdfb8; display: flex; justify-content: center; overflow: hidden; }
+.yt-card:nth-child(2) .yt-art { background: #cfe6d2; } .yt-card:nth-child(3) .yt-art { background: #cddff5; }
+.yt-art img { height: 270px; width: auto; max-width: none; margin-top: 14px; }
+.yt-art b { position: absolute; left: 14px; top: 14px; background: #fff; border-radius: 10px; padding: 2px 10px; font-weight: 900; font-size: 15px; }
+.yt-lang { font-weight: 700; color: var(--ink-soft); font-size: 15px; }
+.yt-card strong { font-size: 24px; font-weight: 900; line-height: 1.25; margin-bottom: 14px; }
+.yt-go { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; font-size: 15px; color: #fff; background: #cc0000; border-radius: 999px; padding: 10px 20px; }
+.yt-go i { border-left: 11px solid #fff; border-block: 7px solid transparent; }
+.stats-after { margin-top: 40px; }
+.maker { display: flex; align-items: center; gap: 32px; }
+.maker img { width: 98px; height: auto; flex-shrink: 0; }
+.maker h2 { text-align: left; font-size: 28px; margin-bottom: 8px; }
+.maker p { color: var(--ink-soft); font-weight: 600; font-size: 17px; margin-bottom: 16px; }
+.cta-mark.cta-cat { width: 150px; }
+.footer-copy a { color: #cfd8e6; }
+@media (max-width: 760px) {
+  .yt-grid { grid-template-columns: 1fr; gap: 14px; }
+  .yt-card { display: grid; grid-template-columns: 112px 1fr; column-gap: 16px; text-align: left; justify-items: start; padding: 0; }
+  .yt-art { grid-row: 1 / 4; height: 100%; min-height: 136px; margin: 0; } .yt-art img { height: 170px; } .yt-art b { left: 8px; top: 8px; font-size: 12px; padding: 1px 7px; }
+  .yt-lang { padding-top: 14px; } .yt-card strong { font-size: 20px; margin-bottom: 8px; } .yt-go { font-size: 14px; padding: 7px 14px; margin-bottom: 14px; }
+  .maker { flex-direction: column; text-align: center; gap: 16px; } .maker h2 { text-align: center; }
+}
+.hero h1 .accent { display: inline-block; }
+@media (max-width: 760px) { .cta-mark.cta-cat { width: 116px; top: -84px; } .cta-box .btn { font-size: 15px; padding: 14px 18px; word-break: normal; } }

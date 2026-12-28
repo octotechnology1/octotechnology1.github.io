@@ -29,10 +29,16 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
-SITE_URL = "https://octotechnology1.github.io/"   # change here if the site moves (e.g. own domain)
+SITE_URL = "https://markthecat.com/"   # change here if the site moves (e.g. own domain)
+STUDIO_URL = "https://octotechnology.dev/"   # сайт студии; поменять, если куплен другой домен
+CHANNELS = [  # (ключ языка, код, название канала, ник, картинка)
+    ("yt.en", "EN", "Mark the Cat", "MarkTheCatKids", "host_wave"),
+    ("yt.sk", "SK", "Kocúr Mark", "KocurMarkSK", "home_cheer"),
+    ("yt.cs", "CZ", "Kocour Mark", "KocourMarkCZ", "trains_wave"),
+]
 OG_DIMS = ('  <meta property="og:image:width" content="1200">\n'
            '  <meta property="og:image:height" content="630">\n'
-           '  <meta property="og:image:alt" content="OctoTechnology: the cyan octopus on the letter O">\n')   # только для обложки студии
+           '  <meta property="og:image:alt" content="Mark the Cat waving next to his games">\n')   # только для обложки студии
 APPSTORE_IN_EU = False   # игры ещё не продаются в App Store стран ЕС: под кнопками честная подпись; станет True — подпись исчезнет
 LANGS = ["en", "uk", "ru", "sk"]
 DEFAULT = "en"
@@ -65,7 +71,8 @@ def read(p):
 def write(p, text):
     p = ROOT / p
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(text, encoding="utf-8", newline="\n")
+    with open(p, "w", encoding="utf-8", newline="\n") as f:   # open(): работает и на Python 3.9 (Mac)
+        f.write(text)
     print("  wrote", p.relative_to(ROOT))
 
 
@@ -124,11 +131,12 @@ def build_langs(site, apps):
             # <title> и description страниц приложения переводятся целиком: «Имя — слоган · OctoTechnology»,
             # иначе после смены языка во вкладке и в поиске оставалось только имя приложения
             k, name = f"apps.{a['slug']}", txt["name"]
-            d[f"{k}.page_title"] = f"{name} — {txt['tagline']} · OctoTechnology"
-            d[f"{k}.policy_title_android"] = f"{name} — {d['policy.title']} (Android) · OctoTechnology"
-            d[f"{k}.policy_title_ios"] = f"{name} — {d['policy.title']} (iOS) · OctoTechnology"
+            brand = "Mark the Cat" if a.get("line") == "mark" else "OctoTechnology"
+            d[f"{k}.page_title"] = f"{name} — {txt['tagline']} · {brand}"
+            d[f"{k}.policy_title_android"] = f"{name} — {d['policy.title']} (Android) · {brand}"
+            d[f"{k}.policy_title_ios"] = f"{name} — {d['policy.title']} (iOS) · {brand}"
             d[f"{k}.policy_desc"] = f"{name} — {d['policy.title']}"
-            d[f"{k}.support_title"] = f"{name} — {d['support.title']} · OctoTechnology"
+            d[f"{k}.support_title"] = f"{name} — {d['support.title']} · {brand}"
             d[f"{k}.support_desc"] = f"{name} — {d['support.lead']}"
         dicts[l] = d
         write(f"lang/{l}.json", json.dumps(d, ensure_ascii=False, indent=0))
@@ -353,44 +361,58 @@ def policy_table(apps, root):
 
 
 def head(d, root, title_key, desc_key, canonical, og_image, theme="#a9d3e9", title_override=None, desc_override=None,
-         extra=""):
+         extra="", studio=False):
     tpl = read(TPL / "_head.html")
     return render(tpl, d, {
         "title_key": title_key, "desc_key": desc_key,
         "title": esc(title_override or d[title_key]), "desc": esc(desc_override or d[desc_key]),
         "canonical": canonical, "og_image": og_image, "theme_color": theme, "root": root, "ver": VER,
-        "og_dims": OG_DIMS if og_image.endswith("assets/brand/og-cover.jpg") else "",
-        "extra_head": extra,
+        "og_dims": OG_DIMS if og_image.endswith("assets/brand-mark/og-cover.jpg") else "",
+        "extra_head": extra, "site_name": "OctoTechnology" if studio else "Mark the Cat",
+        "brand_dir": "brand" if studio else "brand-mark",
     })
 
 
-def chrome(d, root, home):
-    v = {"root": root, "home": home, "ver": VER}
-    return render(read(TPL / "_header.html"), d, v), render(read(TPL / "_footer.html"), d, v)
-
-
-def brand_dims():
-    """Размеры полотен логотипа и героя (их пишет tools/brand.py), чтобы страница не прыгала при загрузке картинок."""
-    f = ROOT / "content" / "brand.json"
-    d = json.loads(read(f)) if f.exists() else {}
-    return {"logo_w": str(d.get("logo_w", 800)), "logo_h": str(d.get("logo_h", 464)),
-            "octo_w": str(d.get("octo_w", 440)), "octo_h": str(d.get("octo_h", 458))}
+def chrome(d, root, home, studio=False):
+    """Шапка и подвал: у приложений серии — Марк, у проектов студии без кота (Plusik) — осьминог и ссылки на сайт студии."""
+    v = {"root": root, "home": home, "ver": VER, "studio_url": STUDIO_URL, "home_link": root + "index.html",
+         "site_name": "Mark the Cat", "brand_img": "brand-mark/logo.webp", "brand_html": "Mark<em> the Cat</em>"}
+    if studio:
+        v.update(home=STUDIO_URL, home_link=STUDIO_URL, site_name="OctoTechnology", brand_img="brand/octo.webp",
+                 brand_html="Octo<em>Technology</em>")
+    h, f = read(TPL / "_header.html"), read(TPL / "_footer.html")
+    if studio:   # на сайте студии есть только проекты, YouTube и контакты
+        h = re.sub(r'      <a href="\[\[home\]\]#(parents|privacy)".*\n', "", h).replace("#apps", "#projects")
+        f = f.replace("#apps", "#projects")
+    return render(h, d, v), render(f, d, v)
 
 
 def org_jsonld():
-    """Студия для поисковиков: название, сайт, логотип, почта (schema.org Organization)."""
-    org = {"@context": "https://schema.org", "@type": "Organization", "name": "OctoTechnology", "url": SITE_URL,
-           "logo": SITE_URL + "assets/brand/android-chrome-512.png", "email": "octo.technology.dev@gmail.com"}
+    """Для поисковиков: сайт Марка, издатель — студия (schema.org)."""
+    org = {"@context": "https://schema.org", "@type": "WebSite", "name": "Mark the Cat", "url": SITE_URL,
+           "publisher": {"@type": "Organization", "name": "OctoTechnology", "url": STUDIO_URL,
+                         "logo": SITE_URL + "assets/brand/android-chrome-512.png", "email": "octo.technology.dev@gmail.com"},
+           "sameAs": [f"https://www.youtube.com/@{c[3]}" for c in CHANNELS]}
     return '  <script type="application/ld+json">' + json.dumps(org, ensure_ascii=False) + '</script>\n'
 
 
 # ── pages ──────────────────────────────────────────────────────────────────
+def yt_cards():
+    return "\n".join(
+        f'          <a class="yt-card" href="https://www.youtube.com/@{nick}" target="_blank" rel="noopener">'
+        f'<span class="yt-art"><img src="assets/mark/{img}.webp" alt="" loading="lazy"><b>{code}</b></span>'
+        f'<span class="yt-lang" data-i18n="{key}">{{{{{key}}}}}</span><strong>{name}</strong>'
+        f'<span class="yt-go"><i aria-hidden="true"></i><span data-i18n="yt.open">{{{{yt.open}}}}</span></span></a>'
+        for key, code, name, nick, img in CHANNELS)
+
+
 def build_home(d, apps, chapters):
+    apps = [a for a in apps if a.get("line") == "mark"]   # Plusik и другие проекты студии — на сайте студии
     root = ""
     header, footer = chrome(d, root, "")
     v = {
-        "head": head(d, root, "meta.title", "meta.desc", SITE_URL, SITE_URL + "assets/brand/og-cover.jpg", extra=org_jsonld()),
-        "header": header, "footer": footer, "ver": VER, **brand_dims(),
+        "head": head(d, root, "meta.title", "meta.desc", SITE_URL, SITE_URL + "assets/brand-mark/og-cover.jpg", extra=org_jsonld()),
+        "header": header, "footer": footer, "ver": VER, "studio_url": STUDIO_URL, "yt_cards": yt_cards(),
         "orbit_items": orbit_items(apps, root), "shelf": shelf(apps, root),
         "chapters_json": esc(json.dumps(chapters)), "reel_chips": reel_chips(apps, chapters, root),
         "app_cards": app_cards(apps, root), "mark_tiles": mark_tiles(root),
@@ -404,7 +426,8 @@ def build_app(d, a, apps):
     k = f"apps.{slug}"
     th = a["theme"]
     m = a["media"]
-    header, footer = chrome(d, root, root + "index.html")
+    studio = a.get("line") != "mark"
+    header, footer = chrome(d, root, root + "index.html", studio)
 
     stores = [play_button(a)]
     if a.get("test_url") and a.get("status") == "testing":
@@ -422,7 +445,7 @@ def build_app(d, a, apps):
     shots = ""
     if m["shots"]:
         items = "\n".join(
-            f'          <button type="button"{" class=\"portrait\"" if s["portrait"] else ""} data-full="media/{s["file"]}">'
+            '          <button type="button"' + (' class="portrait"' if s["portrait"] else "") + f' data-full="media/{s["file"]}">'
             f'<img src="media/{s["file"]}" alt="" loading="lazy" decoding="async"></button>' for s in m["shots"])
         shots = f'''    <section class="section" id="shots">
       <div class="section-inner reveal">
@@ -463,7 +486,7 @@ def build_app(d, a, apps):
     others = "\n".join(
         f'          <a class="mini-app" href="../{o["slug"]}/index.html"><img src="../{o["slug"]}/media/icon.webp" alt="" width="52" height="52">'
         f'<div><b data-i18n="apps.{o["slug"]}.name">{{{{apps.{o["slug"]}.name}}}}</b><span data-i18n="apps.{o["slug"]}.meta">{{{{apps.{o["slug"]}.meta}}}}</span></div></a>'
-        for o in apps if o["slug"] != slug)
+        for o in apps if o["slug"] != slug and o.get("line") == "mark")
 
     dev_note = ""
     if a["status"] == "dev":   # «скриншоты появятся» — только у игры в разработке
@@ -488,7 +511,7 @@ def build_app(d, a, apps):
         eu_note = '<p class="store-note" data-i18n="app.appstore_eu">{{app.appstore_eu}}</p>'
     v = {
         "head": head(d, root, f"{k}.page_title", f"{k}.tagline", url, SITE_URL + f"apps/{slug}/media/icon-512.png",
-                     th["b"], extra=smart),
+                     th["b"], extra=smart, studio=studio),
         "header": header, "footer": footer,
         "theme_style": f"--app-a:{th['a']};--app-b:{th['b']};--app-ink:{th['ink']}",
         "status_chip": status_chip(a), "age": esc(a["age"]), "store_buttons": "\n".join("            " + s for s in stores),
@@ -497,6 +520,9 @@ def build_app(d, a, apps):
         "dev_note": dev_note, "cats_layer": cats_layer, "series": series,
     }
     tpl = read(TPL / "app.html")
+    if studio:   # проект студии: «все приложения» ведёт на сайт студии, игр Марка внизу нет
+        tpl = tpl.replace("../../index.html#apps", STUDIO_URL + "#projects")
+        tpl = re.sub(r"    <!-- ═══ Інші застосунки ═══ -->.*?</section>\n", "", tpl, flags=re.S)
     if a.get("ios_devices") == "iPhone":   # только iPhone: подписи без iPad
         tpl = tpl.replace("app.f_platforms_v", "app.f_platforms_phone").replace("app.privacy_lead", "app.privacy_lead_phone")
         v["policy_cards"] = v["policy_cards"].replace("policy.ios", "policy.ios_phone")
@@ -516,7 +542,7 @@ def build_app(d, a, apps):
         purl = SITE_URL + policy_path(a, kind)
         pv = {
             "head": head(d, root, f"{k}.policy_title_{kind}", f"{k}.policy_desc", purl,
-                         SITE_URL + f"apps/{slug}/media/icon-512.png", th["b"]),
+                         SITE_URL + f"apps/{slug}/media/icon-512.png", th["b"], studio=studio),
             "header": header, "footer": footer,
             "theme_style": f"--app-a:{th['a']};--app-b:{th['b']};--app-ink:{th['ink']}",
             "android_active": ' class="active" aria-current="page"' if kind == "android" else "",
@@ -539,7 +565,7 @@ def build_app(d, a, apps):
                          f'<span class="muted-pill" data-i18n="privacy.soon">{{{{privacy.soon}}}}</span></li>')
     sv = {
         "head": head(d, root, f"{k}.support_title", f"{k}.support_desc", SITE_URL + support_path(a),
-                     SITE_URL + f"apps/{slug}/media/icon-512.png", th["b"]),
+                     SITE_URL + f"apps/{slug}/media/icon-512.png", th["b"], studio=studio),
         "header": header, "footer": footer,
         "theme_style": f"--app-a:{th['a']};--app-b:{th['b']};--app-ink:{th['ink']}",
         "status_chip": status_chip(a), "policy_links": "\n".join(links),
@@ -550,8 +576,8 @@ def build_app(d, a, apps):
 
 def build_privacy_index(d, apps):
     root = "../"
-    header, footer = chrome(d, root, root + "index.html")
-    v = {"head": head(d, root, "privacy.page_title", "privacy.lead", SITE_URL + "privacy/", SITE_URL + "assets/brand/og-cover.jpg"),
+    header, footer = chrome(d, root, root + "index.html")   # Plusik остаётся в таблице, пока его политика живёт здесь
+    v = {"head": head(d, root, "privacy.page_title", "privacy.lead", SITE_URL + "privacy/", SITE_URL + "assets/brand-mark/og-cover.jpg"),
          "header": header, "footer": footer, "policy_table": policy_table(apps, root)}
     write("privacy/index.html", render(read(TPL / "privacy_index.html"), d, v))
 
@@ -559,7 +585,7 @@ def build_privacy_index(d, apps):
 def build_404(d):
     root = "/"
     header, footer = chrome(d, root, "/index.html")
-    v = {"head": head(d, root, "notfound.title", "notfound.text", SITE_URL, SITE_URL + "assets/brand/og-cover.jpg"),
+    v = {"head": head(d, root, "notfound.title", "notfound.text", SITE_URL, SITE_URL + "assets/brand-mark/og-cover.jpg"),
          "header": header, "footer": footer}
     write("404.html", render(read(TPL / "404.html"), d, v))
 

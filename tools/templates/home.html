@@ -6,8 +6,7 @@
 <body>
 [[header]]
 
-  <!-- Марк (герой серії застосунків) визирає з боків лише в секціях про його застосунки.
-       Студія — восьминіг: у hero, «Про студію», «Батькам», політиках і контактах кота немає. -->
+  <!-- Марк визирає з боків у секціях про ігри. Студія (восьминіг) — лише в блоці «Хто створює Марка» і в підвалі. -->
   <div class="cats-layer" aria-hidden="true">
     <img class="cat cat-right cat-l flip" data-cat="apps" src="assets/mark/mechanic.webp" alt="">
     <img class="cat cat-left cat-m"  data-cat="videos"   src="assets/mark/host_point.webp" alt="">
@@ -23,7 +22,7 @@
         <p class="hero-sub" data-i18n="hero.sub">{{hero.sub}}</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#apps" data-i18n="hero.cta1">{{hero.cta1}}</a>
-          <a class="btn btn-ghost" href="#videos" data-i18n="hero.cta2">{{hero.cta2}}</a>
+          <a class="btn btn-ghost" href="#youtube" data-i18n="hero.cta2">{{hero.cta2}}</a>
         </div>
         <ul class="hero-points">
           <li data-i18n="hero.p1">{{hero.p1}}</li>
@@ -33,13 +32,13 @@
         </ul>
       </div>
 
-      <!-- 3D-орбіта: восьминіг-логотип і застосунки студії -->
-      <div class="orbit-stage rise rise-2" aria-label="OctoTechnology apps">
+      <!-- 3D-орбіта: Марк і його ігри -->
+      <div class="orbit-stage rise rise-2" aria-label="Mark the Cat apps">
         <div class="orbit-tilt">
           <div class="orbit-glow"></div>
           <div class="orbit-island"></div>
           <span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span><span class="bubble b4"></span>
-          <img class="octo-hero" id="octo-hero" src="assets/brand/octo-hero.webp" alt="OctoTechnology" width="[[octo_w]]" height="[[octo_h]]">
+          <img class="octo-hero mark-hero" src="assets/mark/host_wave.webp" alt="Mark the Cat" width="400" height="520">
           <div class="orbit"><div class="orbit-ring">
 [[orbit_items]]
           </div></div>
@@ -60,25 +59,13 @@
       </div>
     </section>
 
-    <!-- ═══ 3. Про студію (одразу після полиці: студія головна) ═══ -->
-    <section class="section" id="studio" data-cat-section="studio">
-      <div class="section-inner reveal studio-box">
-        <div class="studio-head">
-          <!-- логотип: анімація грає один раз, коли секція з'являється на екрані, і зупиняється на фінальному кадрі -->
-          <img class="studio-logo" id="studio-logo" src="assets/brand/logo.webp" data-anim="assets/brand/logo-intro.webp"
-               alt="OctoTechnology" width="[[logo_w]]" height="[[logo_h]]">
-          <div>
-            <h2 data-i18n="studio.title">{{studio.title}}</h2>
-            <p class="section-lead" data-i18n="studio.lead">{{studio.lead}}</p>
-            <p class="studio-text" data-i18n="studio.p1">{{studio.p1}}</p>
-          </div>
-        </div>
-        <div class="stats">
-          <div class="stat"><b data-count="[[app_count]]">[[app_count]]</b><span data-i18n="studio.s1">{{studio.s1}}</span></div>
-          <div class="stat"><b data-count="17">17</b><span data-i18n="studio.s2">{{studio.s2}}</span></div>
-          <div class="stat"><b data-count="2">2</b><span data-i18n="studio.s3">{{studio.s3}}</span></div>
-          <div class="stat"><b>2–7</b><span data-i18n="studio.s4">{{studio.s4}}</span></div>
-          <div class="stat"><b>0</b><span data-i18n="studio.s5">{{studio.s5}}</span></div>
+    <!-- ═══ 3. YouTube-канали різними мовами ═══ -->
+    <section class="section" id="youtube">
+      <div class="section-inner reveal">
+        <h2 data-i18n="yt.title">{{yt.title}}</h2>
+        <p class="section-lead" data-i18n="yt.lead">{{yt.lead}}</p>
+        <div class="yt-grid">
+[[yt_cards]]
         </div>
       </div>
     </section>
@@ -93,6 +80,13 @@
 [[mark_tiles]]
         </div>
         <p class="motto" data-i18n="mark.motto">{{mark.motto}}</p>
+        <div class="stats stats-after">
+          <div class="stat"><b data-count="[[app_count]]">[[app_count]]</b><span data-i18n="studio.s1">{{studio.s1}}</span></div>
+          <div class="stat"><b data-count="17">17</b><span data-i18n="studio.s2">{{studio.s2}}</span></div>
+          <div class="stat"><b data-count="2">2</b><span data-i18n="studio.s3">{{studio.s3}}</span></div>
+          <div class="stat"><b>2–7</b><span data-i18n="studio.s4">{{studio.s4}}</span></div>
+          <div class="stat"><b>0</b><span data-i18n="studio.s5">{{studio.s5}}</span></div>
+        </div>
       </div>
     </section>
 
@@ -165,11 +159,23 @@
       </div>
     </section>
 
-    <!-- ═══ 10. Контакти ═══ -->
+    <!-- ═══ 10. Хто створює Марка: коротко про студію і посилання на її сайт ═══ -->
+    <section class="section" id="studio">
+      <div class="section-inner section-narrow reveal maker">
+        <img src="assets/brand/octo.webp" alt="" width="98" height="120" loading="lazy">
+        <div>
+          <h2 data-i18n="studio.title">{{studio.title}}</h2>
+          <p data-i18n="studio.lead">{{studio.lead}}</p>
+          <a class="btn btn-ghost btn-sm" href="[[studio_url]]" data-i18n="studio.cta">{{studio.cta}}</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 11. Контакти ═══ -->
     <section class="section" id="contact">
       <div class="section-inner section-narrow reveal">
         <div class="cta-box">
-          <img class="cta-mark cta-octo" src="assets/brand/octo.webp" alt="">
+          <img class="cta-mark cta-cat" src="assets/mark/host_cheer.webp" alt="">
           <h2 data-i18n="contact.title">{{contact.title}}</h2>
           <p data-i18n="contact.lead">{{contact.lead}}</p>
           <a class="btn btn-primary btn-lg" href="mailto:octo.technology.dev@gmail.com" data-i18n="contact.cta">{{contact.cta}}</a>
