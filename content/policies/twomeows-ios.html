@@ -68,7 +68,7 @@
     <!-- ═══════════════ ENGLISH ═══════════════ -->
     <section class="lang-block" id="en" lang="en">
       <h1>Privacy Policy — TwoMeows for iPhone and iPad 🔒</h1>
-      <p class="updated">Effective date: 7 November 2026</p>
+      <p class="updated">Effective date: 28 December 2026</p>
 
       <p>TwoMeows is an app with bilingual audio stories for children aged 2 to 7. This policy
       applies to the iOS version of the app (iPhone and iPad) distributed through the App Store.
@@ -130,6 +130,11 @@
             <td>App Store (Apple). Payments are processed by Apple; we receive only the subscription status and never see payment details.</td>
           </tr>
           <tr>
+            <td>Free-story counter: which catalogue stories were opened for free, plus the date and story of the latest daily gift</td>
+            <td>Applying the limit of five free stories and one gift story a day</td>
+            <td>Only on the device: in the app's storage and in the iOS Keychain. It contains no name, e-mail or account identifier, and we do not receive it.</td>
+          </tr>
+          <tr>
             <td>Redeemed promo code</td>
             <td>Making sure a code is not used twice</td>
             <td>Cloud Firestore (Google), linked to the account identifier</td>
@@ -179,7 +184,8 @@
 
       <h2>How long data is kept</h2>
       <ul>
-        <li><strong>Data on the device</strong> — until you delete the child's profile, the account or the app.</li>
+        <li><strong>Data on the device</strong> — until you delete the child's profile, the account or the app. The exception is the free-story counter.</li>
+        <li><strong>Free-story counter</strong> — stays in the iOS Keychain after the account or the app is deleted, see <a href="#delete-en">below</a>.</li>
         <li><strong>Account and e-mail</strong> — until you delete the account. In the app, deletion is
         immediate; a request by e-mail is completed within 30 days.</li>
         <li><strong>Usage statistics</strong> — individual event records carry only the random identifier;
@@ -209,12 +215,17 @@
       words, stickers and the subscription status stored on the device.</p>
       <p><strong>What remains:</strong> anonymous event records and daily totals without a name,
       e-mail or anything that identifies a person. Payment history remains with Apple under Apple's rules.</p>
-      <p>Deleting the app removes everything stored on the device but does not delete the account —
+      <p><strong>What stays on the device:</strong> the free-story counter — which catalogue stories were
+      opened for free, and the date and story of the latest daily gift. We keep it so that deleting the account
+      or reinstalling the app does not grant the free stories again. It is not linked to the deleted account and
+      is not sent to us, so we cannot delete it for you. It may be included in an encrypted backup of your
+      device. Erasing the device removes it from that device.</p>
+      <p>Deleting the app removes everything else stored on the device but does not delete the account —
       use one of the ways above. Deleting the account does not cancel the subscription: manage or
       cancel it in iOS Settings → [your name] → Subscriptions.</p>
 
       <h2>Changes</h2>
-      <p>If we change this policy, the updated version will appear on this page and the date at the
+      <p>If we change this policy, the updated version will appear on the website and in the app, and the date at the
       top will change. We will announce significant changes in the app.</p>
 
       <h2>Contact</h2>
@@ -226,7 +237,7 @@
     <!-- ═══════════════ УКРАЇНСЬКА ═══════════════ -->
     <section class="lang-block" id="uk" lang="uk">
       <h1>Політика конфіденційності — TwoMeows для iPhone та iPad 🔒</h1>
-      <p class="updated">Чинна з 7 листопада 2026 року</p>
+      <p class="updated">Чинна з 28 грудня 2026 року</p>
 
       <p>TwoMeows — застосунок з двомовними аудіоказками для дітей віком від 2 до 7 років. Ця
       політика стосується iOS-версії застосунку (iPhone та iPad), що поширюється через App Store.
@@ -288,6 +299,11 @@
             <td>App Store (Apple). Платежі обробляє Apple; ми отримуємо лише стан підписки і не бачимо платіжних даних.</td>
           </tr>
           <tr>
+            <td>Лічильник безкоштовних казок: які казки каталогу відкрито безкоштовно, а також дата й казка останнього подарунка дня</td>
+            <td>Застосувати ліміт: п'ять безкоштовних казок і одна казка-подарунок на день</td>
+            <td>Лише на пристрої: у сховищі застосунку та у В'язці ключів iOS (Keychain). Не містить імені, пошти чи ідентифікатора облікового запису, і ми його не отримуємо.</td>
+          </tr>
+          <tr>
             <td>Активований промокод</td>
             <td>Щоб один код не використали двічі</td>
             <td>Cloud Firestore (Google), прив'язано до ідентифікатора облікового запису</td>
@@ -337,7 +353,8 @@
 
       <h2>Скільки зберігаються дані</h2>
       <ul>
-        <li><strong>Дані на пристрої</strong> — доки ви не видалите профіль дитини, обліковий запис або застосунок.</li>
+        <li><strong>Дані на пристрої</strong> — доки ви не видалите профіль дитини, обліковий запис або застосунок. Виняток — лічильник безкоштовних казок.</li>
+        <li><strong>Лічильник безкоштовних казок</strong> — залишається у В'язці ключів iOS після видалення облікового запису чи застосунку, див. <a href="#delete-uk">нижче</a>.</li>
         <li><strong>Обліковий запис і пошта</strong> — доки ви не видалите обліковий запис. У застосунку
         видалення відбувається одразу; запит поштою виконуємо протягом 30 днів.</li>
         <li><strong>Статистика використання</strong> — окремі записи подій містять лише випадковий
@@ -369,12 +386,17 @@
       <p><strong>Що залишається:</strong> анонімні записи подій і добові підсумки — без імені,
       пошти та будь-чого, за чим можна впізнати людину. Історія платежів залишається в Apple згідно
       з правилами Apple.</p>
-      <p>Видалення застосунку стирає все, що зберігалося на пристрої, але не видаляє обліковий запис —
+      <p><strong>Що залишається на пристрої:</strong> лічильник безкоштовних казок — які казки каталогу
+      відкрито безкоштовно, а також дата й казка останнього подарунка дня. Він потрібен, щоб видалення облікового
+      запису чи перевстановлення застосунку не відкривало безкоштовні казки знову. Лічильник не пов'язаний
+      з видаленим обліковим записом і не передається нам, тому ми не можемо видалити його за вас. Він може
+      потрапити до зашифрованої резервної копії вашого пристрою. Стирання пристрою видаляє його з цього пристрою.</p>
+      <p>Видалення застосунку стирає все інше, що зберігалося на пристрої, але не видаляє обліковий запис —
       скористайтеся одним зі способів вище. Видалення акаунта не скасовує підписку: керувати нею і
       скасувати її можна в Параметрах iOS → [ваше ім'я] → Підписки.</p>
 
       <h2>Зміни</h2>
-      <p>Якщо ми змінимо цю політику, оновлена версія з'явиться на цій сторінці, а дата вгорі
+      <p>Якщо ми змінимо цю політику, оновлена версія з'явиться на сайті й у застосунку, а дата вгорі
       зміниться. Про суттєві зміни ми повідомимо в застосунку.</p>
 
       <h2>Контакти</h2>
@@ -386,7 +408,7 @@
     <!-- ═══════════════ SLOVENČINA ═══════════════ -->
     <section class="lang-block" id="sk" lang="sk">
       <h1>Zásady ochrany osobných údajov — TwoMeows pre iPhone a iPad 🔒</h1>
-      <p class="updated">Platné od 7. novembra 2026</p>
+      <p class="updated">Platné od 28. decembra 2026</p>
 
       <p>TwoMeows je aplikácia s dvojjazyčnými audiorozprávkami pre deti vo veku od 2 do 7 rokov.
       Tieto zásady sa vzťahujú na verziu aplikácie pre iOS (iPhone a iPad), ktorá sa distribuuje
@@ -448,6 +470,11 @@
             <td>App Store (Apple). Platby spracúva Apple; dostávame iba stav predplatného a platobné údaje nevidíme.</td>
           </tr>
           <tr>
+            <td>Počítadlo bezplatných rozprávok: ktoré rozprávky z katalógu boli otvorené zadarmo a dátum a rozprávka posledného darčeka dňa</td>
+            <td>Uplatnenie limitu: päť bezplatných rozprávok a jedna darčeková rozprávka denne</td>
+            <td>Iba v zariadení: v úložisku aplikácie a v Kľúčenke iOS (Keychain). Neobsahuje meno, e-mail ani identifikátor účtu a my ho nedostávame.</td>
+          </tr>
+          <tr>
             <td>Uplatnený promo kód</td>
             <td>Aby sa jeden kód nepoužil dvakrát</td>
             <td>Cloud Firestore (Google), prepojené s identifikátorom účtu</td>
@@ -497,7 +524,8 @@
 
       <h2>Ako dlho uchovávame údaje</h2>
       <ul>
-        <li><strong>Údaje v zariadení</strong> — kým nevymažete profil dieťaťa, účet alebo aplikáciu.</li>
+        <li><strong>Údaje v zariadení</strong> — kým nevymažete profil dieťaťa, účet alebo aplikáciu. Výnimkou je počítadlo bezplatných rozprávok.</li>
+        <li><strong>Počítadlo bezplatných rozprávok</strong> — zostáva v Kľúčenke iOS aj po vymazaní účtu alebo aplikácie, pozri <a href="#delete-sk">nižšie</a>.</li>
         <li><strong>Účet a e-mail</strong> — kým účet nevymažete. V aplikácii sa vymazanie vykoná
         okamžite; žiadosť e-mailom vybavíme do 30 dní.</li>
         <li><strong>Štatistika používania</strong> — jednotlivé záznamy udalostí obsahujú iba náhodný
@@ -529,12 +557,17 @@
       <p><strong>Čo zostane:</strong> anonymné záznamy udalostí a denné súhrny — bez mena, e-mailu
       a čohokoľvek, podľa čoho možno osobu identifikovať. História platieb zostáva u Apple podľa
       pravidiel Apple.</p>
-      <p>Odstránenie aplikácie vymaže všetko, čo bolo uložené v zariadení, ale účet nevymaže —
+      <p><strong>Čo zostane v zariadení:</strong> počítadlo bezplatných rozprávok — ktoré rozprávky z katalógu
+      boli otvorené zadarmo a dátum a rozprávka posledného darčeka dňa. Potrebujeme ho na to, aby vymazanie účtu
+      alebo opätovná inštalácia aplikácie nesprístupnili bezplatné rozprávky znova. Počítadlo nie je prepojené
+      s vymazaným účtom a neodosiela sa nám, preto ho nemôžeme vymazať za vás. Môže byť súčasťou šifrovanej
+      zálohy vášho zariadenia. Vymazanie celého zariadenia ho z tohto zariadenia odstráni.</p>
+      <p>Odstránenie aplikácie vymaže všetko ostatné, čo bolo uložené v zariadení, ale účet nevymaže —
       použite jeden zo spôsobov vyššie. Vymazanie účtu nezruší predplatné: spravovať a zrušiť ho
       môžete v Nastaveniach iOS → [vaše meno] → Predplatné.</p>
 
       <h2>Zmeny</h2>
-      <p>Ak tieto zásady zmeníme, aktualizovaná verzia sa objaví na tejto stránke a dátum hore sa
+      <p>Ak tieto zásady zmeníme, aktualizovaná verzia sa objaví na webe aj v aplikácii a dátum hore sa
       zmení. O podstatných zmenách vás budeme informovať v aplikácii.</p>
 
       <h2>Kontakt</h2>
