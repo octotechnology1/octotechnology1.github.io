@@ -1,6 +1,7 @@
 """Mark the Cat images for the site (cats peeking from the sides, Mark tiles, 404, contact) in ONE look.
 
-    python tools/peek_cats.py
+    python tools/peek_cats.py                     # all
+    python tools/peek_cats.py teacher mechanic    # only these
 
 Since 01.11.2026 (decision R25 in D:/Octo_Technology_Dev/01_Mark_Character/04_Art_Studio_artist/README.md) Mark has a dark
 outline #22181A around the whole figure. Sources:
@@ -11,8 +12,10 @@ outline #22181A around the whole figure. Sources:
   * teacher (TwoMeows), mechanic/builder (Mark's Garage) are older art of those apps without the outline:
     the same dark outline is added here, so every cat on the site reads the same.
 Every image is trimmed to the figure and scaled to the same height, so cats look the same size in their slots.
-SVGs are rasterised with resvg from D:/Marks_art_studio/tools/assetgen (node).
+SVGs are rasterised with resvg from D:/Marks_art_studio/tools/assetgen (node), on the Mac with rsvg-convert.
+The outlined figures are also kept full size in 01_Mark_Character/07_With_outline (use those, do not outline again).
 """
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -25,17 +28,21 @@ from scipy import ndimage
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets" / "mark"
 CHAR = Path("D:/Octo_Technology_Dev/01_Mark_Character")
-SUITE = Path("D:/Spik_for_baby/suite")
+if not CHAR.exists():              # Mac: сайт лежит в 10_Sites/mark внутри Octo_Technology_Dev
+    CHAR = ROOT.parent.parent / "01_Mark_Character"
+CATS_SVG = CHAR / "01_TwoMeows_original_teacher/svg"
 WS = Path("D:/Marks_workshop/assets/images/mascot/poses/g")
 RENDER = Path("D:/Marks_art_studio/tools/assetgen/preview_svg.mjs")
 LINE = (0x22, 0x18, 0x1A)
 HEIGHT = 520                       # высота всех картинок, px
 OUTLINE = 0.0085                   # толщина добавляемого контура от высоты фигуры (как ~7 ед. на холсте 1024 у R25)
 
+CUT = 0.2                          # какая доля стороны должна быть занята, чтобы считать фигуру обрезанной
+
 # key: (source, add outline?, destination relative to the site root)
 CATS = {
-    "teacher": (SUITE / "assets/cats/meows_hello.svg", True, "assets/mark/teacher.webp"),
-    "teacher_heart": (SUITE / "assets/cats/meows_heart.svg", True, "assets/mark/teacher_heart.webp"),
+    "teacher": (CATS_SVG / "meows_hello.svg", True, "assets/mark/teacher.webp"),
+    "teacher_heart": (CATS_SVG / "meows_heart.svg", True, "assets/mark/teacher_heart.webp"),
     "mechanic": (CHAR / "02_Garage_mechanic_and_builder/png/cat_1.png", True, "assets/mark/mechanic.webp"),
     "builder": (CHAR / "02_Garage_mechanic_and_builder/png/cat_2.png", True, "assets/mark/builder.webp"),
     "host_wave": (WS / "mark_wave.svg", False, "assets/mark/host_wave.webp"),
@@ -53,13 +60,17 @@ CATS = {
     # плитка «Марк в TwoMeows» в разделе про Марка
     "tile_twomeows": (CHAR / "01_TwoMeows_original_teacher/svg/png/mark_linguastory_cheer.png", True,
                       "apps/twomeows/media/mark.webp"),
+    "tile_garage": (CHAR / "02_Garage_mechanic_and_builder/png/cat_1.png", True, "apps/marks-garage/media/mark.webp"),
 }
 
 
 def load(src, tmp):
     if src.suffix.lower() == ".svg":
         png = Path(tmp) / (src.stem + ".png")
-        r = subprocess.run(["node", str(RENDER), str(src), str(png), "1600"], capture_output=True, text=True)
+        cmd = ["node", str(RENDER), str(src), str(png), "1600"]
+        if not RENDER.exists() and shutil.which("rsvg-convert"):
+            cmd = ["rsvg-convert", "-w", "1600", str(src), "-o", str(png)]
+        r = subprocess.run(cmd, capture_output=True, text=True)
         if r.returncode or not png.exists():
             sys.exit("render failed for %s:\n%s" % (src, r.stderr[-1500:]))
         return Image.open(png).convert("RGBA")
@@ -85,26 +96,43 @@ def add_outline(im):
     soft = a[..., 3] > 0.08                           # у края картинки обрез бывает сглажен: там фигурой считаем и полупрозрачное
     for sl in (np.s_[:, :2], np.s_[:, -2:], np.s_[:2, :], np.s_[-2:, :]):
         solid[sl] |= soft[sl]
-    solid = np.pad(solid, pad, mode="edge")           # фигура, обрезанная краем картинки (выглядывает), вдоль обреза без контура
+    # Без контура остаётся только настоящий обрез (фигура выглядывает из-за края: касание длиннее CUT стороны).
+    # Ухо, хвост, лапа лишь касаются края: там контур идёт вокруг, иначе он рвётся (ошибка до 28.12.2026).
+    cut = [solid[:, 0].mean() > CUT, solid[:, -1].mean() > CUT, solid[0].mean() > CUT, solid[-1].mean() > CUT]
+    solid = np.pad(solid, pad)
+    if cut[0]: solid[:, :pad] = solid[:, pad:pad + 1]
+    if cut[1]: solid[:, -pad:] = solid[:, -pad - 1:-pad]
+    if cut[2]: solid[:pad] = solid[pad:pad + 1]
+    if cut[3]: solid[-pad:] = solid[-pad - 1:-pad]
     dist = ndimage.distance_transform_edt(~solid)
     ring = np.clip(w - dist + 0.5, 0, 1) * (~solid)
     src_a = big[..., 3:4]
     line = np.array(LINE, np.float32) / 255.0
     rgb = big[..., :3] * src_a + line * ring[..., None] * (1 - src_a)
     al = src_a + ring[..., None] * (1 - src_a)
+    h, w_ = al.shape[:2]                              # настоящий обрез: без полей, чтобы картинка вставала вплотную к краю
+    keep = np.s_[pad * cut[2]:h - pad * cut[3], pad * cut[0]:w_ - pad * cut[1]]
+    rgb, al, src_a = rgb[keep], al[keep], src_a[keep]
     rgb = np.where(al > 1e-6, rgb / np.maximum(al, 1e-6), 0)
     out = np.concatenate([rgb, al], -1)
-    return Image.fromarray((np.clip(out, 0, 1) * 255 + 0.5).astype(np.uint8), "RGBA")
+    return Image.fromarray((np.clip(out, 0, 1) * 255 + 0.5).astype(np.uint8))
 
 
 def main():
+    only = sys.argv[1:]
     with tempfile.TemporaryDirectory() as tmp:
         for key, (src, outline, dst) in CATS.items():
+            if only and key not in only:
+                continue
             if not src.exists():
                 sys.exit("missing source %s" % src)
             im = trim(load(src, tmp), pad=0 if outline else 6)   # без полей: обрез фигуры остаётся на краю, контур вдоль него не рисуется
             if outline:
                 im = trim(add_outline(im))
+                master = CHAR / "07_With_outline"
+                master.mkdir(exist_ok=True)
+                if key != "tile_garage":           # та же фигура, что mechanic
+                    im.save(master / (key + ".png"))
             w = round(im.width * HEIGHT / im.height)
             im = im.resize((w, HEIGHT), Image.LANCZOS)
             out = ROOT / dst

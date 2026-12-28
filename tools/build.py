@@ -70,6 +70,8 @@ def read(p):
 
 def write(p, text):
     p = ROOT / p
+    if p.suffix == ".html":        # картинки Марка с номером версии: иначе после правки у посетителей останутся старые из кэша
+        text = re.sub(r'((?:assets/mark/\w+|media/mark)\.webp)"', rf'\1?v={VER}"', text)
     p.parent.mkdir(parents=True, exist_ok=True)
     with open(p, "w", encoding="utf-8", newline="\n") as f:   # open(): работает и на Python 3.9 (Mac)
         f.write(text)
