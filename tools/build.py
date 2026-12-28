@@ -308,7 +308,7 @@ def app_cards(apps, root):
               <div class="app-card-head"><img class="app-card-icon" src="{root}apps/{a["slug"]}/media/icon.webp" alt="" width="76" height="76">
                 <div><h3><a class="link-cover" href="{app_url(a, root)}" style="color:inherit;text-decoration:none" data-i18n="{k}.name">{{{{{k}.name}}}}</a></h3><span class="meta" data-i18n="{k}.meta">{{{{{k}.meta}}}}</span></div></div>
               <p class="app-card-tagline" data-i18n="{k}.tagline">{{{{{k}.tagline}}}}</p>
-              <p class="app-card-price"><span aria-hidden="true">💳 </span><span data-i18n="{k}.price">{{{{{k}.price}}}}</span></p>
+              <p class="app-card-price"><span data-i18n="{k}.price">{{{{{k}.price}}}}</span></p>
               <div class="app-card-actions"><a class="btn btn-violet btn-sm" href="{app_url(a, root)}" data-i18n="apps.more">{{{{apps.more}}}}</a>{extra}</div>
               {privacy_links_inline(a, root)}
             </div>
@@ -360,7 +360,7 @@ def policy_table(apps, root):
             '          <tbody>\n' + "\n".join(rows) + '\n          </tbody>\n        </table>')
 
 
-def head(d, root, title_key, desc_key, canonical, og_image, theme="#a9d3e9", title_override=None, desc_override=None,
+def head(d, root, title_key, desc_key, canonical, og_image, theme="#5cc4ff", title_override=None, desc_override=None,
          extra="", studio=False):
     tpl = read(TPL / "_head.html")
     return render(tpl, d, {
@@ -397,13 +397,37 @@ def org_jsonld():
 
 
 # ── pages ──────────────────────────────────────────────────────────────────
+VIDEOS = {"yt.en": ["bEHJvqeY7do", "1Apke6_GItw", "m4APx9CTZGc"], "yt.sk": ["E8UerQ-d4yY", "r7MAVkxqp_U", "zXyL-duy-zs"], "yt.cs": []}   # обложки: assets/yt/<id>.webp
+
+
 def yt_cards():
-    return "\n".join(
-        f'          <a class="yt-card" href="https://www.youtube.com/@{nick}" target="_blank" rel="noopener">'
-        f'<span class="yt-art"><img src="assets/mark/{img}.webp" alt="" loading="lazy"><b>{code}</b></span>'
-        f'<span class="yt-lang" data-i18n="{key}">{{{{{key}}}}}</span><strong>{name}</strong>'
-        f'<span class="yt-go"><i aria-hidden="true"></i><span data-i18n="yt.open">{{{{yt.open}}}}</span></span></a>'
-        for key, code, name, nick, img in CHANNELS)
+    out = []
+    for key, code, name, nick, img in CHANNELS:
+        v = "".join(f'<a class="vid" href="https://www.youtube.com/watch?v={i}" target="_blank" rel="noopener" aria-label="{name}: YouTube">'
+                    f'<img src="assets/yt/{i}.webp" alt="" width="640" height="360" loading="lazy"><i></i></a>' for i in VIDEOS[key])
+        v = v or ('<div class="soon"><img src="assets/mark/host_point.webp" alt="" width="454" height="520" loading="lazy">'
+                  '<p data-i18n="yt.soon">{{yt.soon}}</p></div>')
+        out.append(f'          <li><div class="ch"><h3>{name}</h3><p data-i18n="{key}">{{{{{key}}}}}</p>'
+                   f'<a href="https://www.youtube.com/@{nick}" target="_blank" rel="noopener" data-i18n="yt.open">{{{{yt.open}}}}</a></div>'
+                   f'<div class="vids">{v}</div></li>')
+    return "\n".join(out)
+
+
+def game_cards(apps):
+    """Главная: одна карточка на игру — сцена, статус, магазины, политики."""
+    out = []
+    for a in apps:
+        if a["line"] != "mark":
+            continue
+        k = f"apps.{a['slug']}."
+        u = app_url(a, "")
+        out.append(f'''          <li class="game">
+            <a class="game-pic" href="{u}" tabindex="-1" aria-hidden="true"><img src="assets/scenes/{a["slug"]}.webp" alt="" width="800" height="450" loading="lazy"></a>
+            <div class="game-body"><h3><a href="{u}" data-i18n="{k}name">{{{{{k}name}}}}</a></h3>
+            <p data-i18n="{k}tagline">{{{{{k}tagline}}}}</p><p class="game-meta" data-i18n="{k}meta">{{{{{k}meta}}}}</p>
+            <div class="store-row">{play_button(a)}{appstore_button(a)}</div></div>
+          </li>''')
+    return "\n".join(out)
 
 
 def build_home(d, apps, chapters):
@@ -413,10 +437,10 @@ def build_home(d, apps, chapters):
     v = {
         "head": head(d, root, "meta.title", "meta.desc", SITE_URL, SITE_URL + "assets/brand-mark/og-cover.jpg", extra=org_jsonld()),
         "header": header, "footer": footer, "ver": VER, "studio_url": STUDIO_URL, "yt_cards": yt_cards(),
-        "orbit_items": orbit_items(apps, root), "shelf": shelf(apps, root),
+        "game_cards": game_cards(apps),
+        "eu_note": "" if APPSTORE_IN_EU or not any(a.get("appstore_live") for a in apps) else '<p class="eu" data-i18n="app.appstore_eu">{{app.appstore_eu}}</p>',
         "chapters_json": esc(json.dumps(chapters)), "reel_chips": reel_chips(apps, chapters, root),
-        "app_cards": app_cards(apps, root), "mark_tiles": mark_tiles(root),
-        "policy_table": policy_table(apps, root), "app_count": str(len(apps)),
+        "policy_table": policy_table(apps, root),
     }
     write("index.html", render(read(TPL / "home.html"), d, v))
 

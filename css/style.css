@@ -670,3 +670,28 @@ h3 { font-size: 19px; font-weight: 800; margin-bottom: 8px; line-height: 1.3; }
 }
 .hero h1 .accent { display: inline-block; }
 @media (max-width: 760px) { .cta-mark.cta-cat { width: 116px; top: -84px; } .cta-box .btn { font-size: 15px; padding: 14px 18px; word-break: normal; } }
+
+/* ═══ Единый стиль сайта Марка (28.12.2026): шрифты на сайте, тёплые тёмные чернила, солнечная кнопка, плотная шапка ═══ */
+@font-face { font-family: Rounded; src: url(../assets/fonts/rounded.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: Onest; src: url(../assets/fonts/onest.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { --ink: #3a1c05; --ink-soft: #6d4c33; --line: #22181a; --sun: #ffd23f; --violet: #b4540a; --violet-dark: #97440a; --violet-soft: #ffeccd; --accent-dark: #97440a; --app-ink: #97440a;
+  --sky-top: #8fd6ff; --sky-mid: #bfe8ff; --sky-low: #e3f6ff; --sky-bottom: #e3f6ff; --shadow: none; --shadow-soft: none; --card-bg: #fff; }
+body { font-family: Onest, system-ui, sans-serif; font-weight: 400; font-size: 17px; }
+h1, h2, h3, .logo-text { font-family: Rounded, "Arial Rounded MT Bold", sans-serif; font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }
+.section-lead, .hero-sub, .card p { font-weight: 400; }
+.site-header { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom: 0; }
+.main-nav a { color: var(--ink); font-weight: 600; } .main-nav a:hover { color: var(--ink); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.lang-switch { background: none; padding: 0; } .lang-switch button { font-weight: 700; font-size: 13px; color: var(--ink); padding: 7px 9px; } .lang-switch button.active { background: var(--ink); color: #fff; }
+.btn { font-weight: 700; } .btn-primary, .btn-primary:hover, .policy a.btn-primary { background: var(--sun); color: var(--ink); box-shadow: inset 0 0 0 3px var(--line); }
+.btn-ghost, .btn-ghost:hover, .btn-violet, .btn-violet:hover { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 3px var(--line); }
+.btn:hover { transform: translateY(-2px); }
+.store-btn { background: var(--line); font-weight: 700; } .store-btn.off { background: #f3ebe0; color: var(--ink-soft); }
+.cloud { filter: none; background: #fff; }
+.site-footer { background: #3a1c05; color: #f6e6d4; margin-top: 0; } .site-footer .logo-text, .site-footer a { color: #fff; }
+p { text-wrap: pretty; }
+.card-emoji { display: none; } .card, .card:hover { box-shadow: none; border: 3px solid var(--line); border-radius: 24px; } .card h3 { font-size: 21px; }
+body:not(.home) .cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } body:not(.home) .section { padding-block: clamp(44px, 6vw, 72px); } body:not(.home) .section p { font-weight: 400; }
+@media (max-width: 1500px) { .cat { display: none; } }   /* на обычных экранах выглядывающий Марк закрывал текст карточек */
+@media (max-width: 860px) { body:not(.home) .cards-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+@media (max-width: 520px) { body:not(.home) .cards-3 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 420px) { .site-header { gap: 8px; padding-inline: 12px; } .logo-icon { width: 32px; height: 32px; } .logo-text { font-size: 16px; } .lang-switch { gap: 0; } .lang-switch button { padding: 6px 6px; font-size: 12px; } .nav-toggle { width: 38px; } }

@@ -7,7 +7,7 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title data-i18n="meta.title">Кіт Марк — добрі ігри й відео для дітей 2–7 років</title>
 <meta content="Ігри, казки, розмальовки та відео на YouTube з котом Марком для дітей 2–7 років. Без реклами в застосунках, без програшів, безпечно для дітей." data-i18n-content="meta.desc" name="description"/>
-<meta content="#a9d3e9" name="theme-color"/>
+<meta content="#5cc4ff" name="theme-color"/>
 <link href="https://markthecat.com/uk/" rel="canonical"/>
 <link href="https://markthecat.com/" hreflang="en" rel="alternate"/>
 <link href="https://markthecat.com/uk/" hreflang="uk" rel="alternate"/>
@@ -31,13 +31,12 @@
 <link href="../assets/brand-mark/apple-touch-icon-180.png" rel="apple-touch-icon" sizes="180x180"/>
 <link href="../assets/brand-mark/site.webmanifest" rel="manifest"/>
 <meta content="../assets/brand-mark/browserconfig.xml" name="msapplication-config"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
-<link href="../css/style.css?v=202612281703" rel="stylesheet"/>
+<link as="font" crossorigin="" href="../assets/fonts/rounded.woff2" rel="preload" type="font/woff2"/>
+<link href="../css/style.css?v=202612281712" rel="stylesheet"/>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Mark the Cat", "url": "https://markthecat.com/", "publisher": {"@type": "Organization", "name": "OctoTechnology", "url": "https://octotechnology.dev/", "logo": "https://markthecat.com/assets/brand/android-chrome-512.png", "email": "octo.technology.dev@gmail.com"}, "sameAs": ["https://www.youtube.com/@MarkTheCatKids", "https://www.youtube.com/@KocurMarkSK", "https://www.youtube.com/@KocourMarkCZ"]}</script>
+<link href="../css/home.css?v=202612281712" rel="stylesheet"/>
 </head>
-<body>
+<body class="home">
 <div aria-hidden="true" class="clouds">
 <div class="cloud cloud-1"></div>
 <div class="cloud cloud-2"></div>
@@ -46,7 +45,7 @@
 </div>
 <header class="site-header">
 <a aria-label="Mark the Cat" class="logo" href="index.html">
-<img alt="" class="logo-icon" height="40" src="../assets/brand-mark/logo.webp?v=202612281703" width="40"/>
+<img alt="" class="logo-icon" height="40" src="../assets/brand-mark/logo.webp?v=202612281712" width="40"/>
 <span class="logo-text">Mark<em> the Cat</em></span>
 </a>
 <nav aria-label="Menu" class="main-nav" id="main-nav">
@@ -66,131 +65,85 @@
 <i></i><i></i><i></i><span class="sr-only" data-i18n="nav.menu">Меню</span>
 </button>
 </header>
-<!-- Марк визирає з боків у секціях про ігри. Студія (восьминіг) — лише в блоці «Хто створює Марка» і в підвалі. -->
-<div aria-hidden="true" class="cats-layer">
-<img alt="" class="cat cat-right cat-l flip" data-cat="apps" src="../assets/mark/mechanic.webp"/>
-<img alt="" class="cat cat-left cat-m" data-cat="videos" src="../assets/mark/host_point.webp"/>
-<img alt="" class="cat cat-right cat-m flip" data-cat="explore" src="../assets/mark/artist_show.webp"/>
-</div>
 <main>
-<!-- ═══ 1. Hero ═══ -->
-<section class="hero" data-cat-section="hero" id="hero">
-<div class="hero-text rise">
-<span class="hero-badge" data-i18n="hero.badge">🐱 Ігри й відео з котом Марком</span>
-<h1 data-i18n-html="hero.title">Грайтеся й навчайтеся <span class="accent">з котом Марком</span></h1>
-<p class="hero-sub" data-i18n="hero.sub">Марк — рудий кіт у круглих окулярах і добрий друг малюків. Грайте з ним на Android, iPhone та iPad і дивіться його відео на YouTube. Для дітей 2–7 років.</p>
+<!-- ═══ 1. Перший екран: усі ролі Марка на пагорбі ═══ -->
+<section class="meadow" id="hero">
+<svg aria-hidden="true" class="sky" preserveaspectratio="xMidYMin slice" viewbox="0 0 1600 700">
+<g fill="#fff"><path class="puff" d="M150 250h230a38 38 0 0 0 4-76 62 62 0 0 0-114-34 50 50 0 0 0-84 30 41 41 0 0 0-36 80z"></path><path class="puff p2" d="M1270 190h190a32 32 0 0 0 3-64 52 52 0 0 0-96-28 42 42 0 0 0-70 25 34 34 0 0 0-27 67z"></path><path class="puff p3" d="M1080 420h120a21 21 0 0 0 2-42 34 34 0 0 0-62-18 27 27 0 0 0-45 16 22 22 0 0 0-15 44z" opacity=".8"></path><path class="puff p3" d="M420 440h120a21 21 0 0 0 2-42 34 34 0 0 0-62-18 27 27 0 0 0-45 16 22 22 0 0 0-15 44z" opacity=".8"></path></g>
+</svg>
+<svg aria-hidden="true" class="balloon" viewbox="0 0 160 250"><g stroke="#22181a" stroke-linejoin="round" stroke-width="4"><path d="M80 4c43 0 74 32 74 73 0 38-34 66-48 96H54C40 143 6 115 6 77 6 36 37 4 80 4z" fill="#ff6f91"></path><path d="M80 4c22 0 36 34 36 73 0 38-12 66-20 96H64c-8-30-20-58-20-96C44 38 58 4 80 4z" fill="#fff"></path><path d="M80 4c7 0 13 34 13 73 0 38-4 66-7 96H74c-3-30-7-58-7-96C67 38 73 4 80 4z" fill="#ff6f91"></path><path d="M58 173l8 36M102 173l-8 36" fill="none"></path><path d="M58 207h44l-5 36H63z" fill="#c98a4b"></path></g></svg>
+<div class="meadow-text rise">
+<h1 data-i18n-html="hero.title">Грайтеся й навчайтеся з котом Марком</h1>
+<p data-i18n="hero.sub">Марк — рудий кіт у круглих окулярах і добрий друг малюків. Грайте з ним на Android, iPhone та iPad і дивіться його відео на YouTube. Для дітей 2–7 років.</p>
 <div class="hero-cta">
-<a class="btn btn-primary" data-i18n="hero.cta1" href="#apps">🎮 Ігри Марка</a>
-<a class="btn btn-ghost" data-i18n="hero.cta2" href="#youtube">▶ Марк на YouTube</a>
+<a class="btn btn-primary" data-i18n="hero.cta1" href="#apps">Ігри Марка</a>
+<a class="btn btn-ghost" data-i18n="hero.cta2" href="#youtube">Марк на YouTube</a>
 </div>
-<ul class="hero-points">
-<li data-i18n="hero.p1">🚫 Без реклами</li>
-<li data-i18n="hero.p4">📱 Android та iOS</li>
-<li data-i18n="hero.p2">🌍 До 17 мов</li>
-<li data-i18n="hero.p3">🛡️ Безпечно для дітей</li>
+</div>
+<div aria-hidden="true" class="cast">
+<svg class="hills" preserveaspectratio="xMidYMax slice" viewbox="0 0 1600 330"><g stroke="#22181a" stroke-width="4"><path d="M-10 150C140 40 330 60 480 130S800 60 1010 110S1370 20 1610 120V400H-10Z" fill="#a8dd6b"></path><g fill="#5fb548"><path d="M196 132v-34" stroke="#7a4a20" stroke-width="10"></path><circle cx="196" cy="70" r="38"></circle><path d="M1408 104V72" stroke="#7a4a20" stroke-width="10"></path><circle cx="1408" cy="42" r="40"></circle><path d="M1488 112V88" stroke="#7a4a20" stroke-width="8"></path><circle cx="1488" cy="66" r="27"></circle></g><path d="M-10 236C190 160 420 190 800 172S1420 156 1610 224V400H-10Z" fill="#7fcb4f"></path></g>
+<g fill="none" stroke="#5fb548" stroke-linecap="round" stroke-width="5"><path d="M88 268l-6-15M96 268v-19M104 268l6-15M1328 262l-6-15M1336 262v-19M1344 262l6-15M1502 292l-6-15M1510 292v-19M1518 292l6-15M300 300l-6-15M308 300v-19M316 300l6-15"></path></g></svg>
+<div class="cats">
+<img alt="" height="520" src="../assets/mark/teacher_heart.webp" width="400"/>
+<img alt="" height="520" src="../assets/mark/artist_hello.webp" width="484"/>
+<img alt="" height="520" src="../assets/mark/host_wave.webp" width="400"/>
+<img alt="" height="520" src="../assets/mark/trains_cheer.webp" width="375"/>
+<img alt="" height="520" src="../assets/mark/mechanic.webp" width="435"/>
+</div>
+</div>
+</section>
+<!-- ═══ 2. Ігри ═══ -->
+<section class="games" id="apps">
+<div class="in">
+<div class="lead" id="mark"><h2 data-i18n="mark.title">Пригоди кота Марка</h2><p data-i18n="mark.lead">Рудий кіт у круглих окулярах — добрий дорослий друг малюка: він не перевіряє й не сварить, а кличе допомогти, підказує, коли дитина замислилася, і радіє кожному успіху. У кожному застосунку в нього своя роль.</p></div>
+<ul class="game-grid">
+<li class="game">
+<a aria-hidden="true" class="game-pic" href="apps/twomeows/index.html" tabindex="-1"><img alt="" height="450" loading="lazy" src="../assets/scenes/twomeows.webp" width="800"/></a>
+<div class="game-body"><h3><a data-i18n="apps.twomeows.name" href="apps/twomeows/index.html">TwoMeows</a></h3>
+<p data-i18n="apps.twomeows.tagline">Двомовні аудіоказки, що вчать другої мови</p><p class="game-meta" data-i18n="apps.twomeows.meta">Казки · 2–7 років</p>
+<div class="store-row"><a class="store-btn" href="https://play.google.com/store/apps/details?id=two.meows" rel="noopener" target="_blank"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3.6 1.8 13.4 12 3.6 22.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2z" fill="#34a853"></path><path d="m16.8 8.6-3.4 3.4 3.4 3.4 3.9-2.2c.8-.5.8-1.7 0-2.2z" fill="#fbbc04"></path><path d="M3.6 22.2 13.4 12l3.4 3.4L5 22.1c-.5.3-1 .3-1.4.1z" fill="#ea4335"></path><path d="M3.6 1.8c.4-.2.9-.2 1.4.1l11.8 6.7-3.4 3.4z" fill="#4285f4"></path></svg><span><small>GET IT ON</small>Google Play</span></a><a class="store-btn" href="https://apps.apple.com/app/id6832009117" rel="noopener" target="_blank"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.72-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.75 2.21 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.88.69 1.19-.02 1.94-1.08 2.66-2.15.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.31-.89-2.32-3.55zM14.17 6.13c.6-.74 1.02-1.76.9-2.78-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.69-.93 2.69.98.08 1.98-.5 2.6-1.23z" fill="currentColor"></path></svg><span><small>Download on the</small>App Store</span></a></div></div>
+</li>
+<li class="game">
+<a aria-hidden="true" class="game-pic" href="apps/marks-garage/index.html" tabindex="-1"><img alt="" height="450" loading="lazy" src="../assets/scenes/marks-garage.webp" width="800"/></a>
+<div class="game-body"><h3><a data-i18n="apps.marks-garage.name" href="apps/marks-garage/index.html">Гараж Марка</a></h3>
+<p data-i18n="apps.marks-garage.tagline">Збери машину, заправ, попрацюй і помий!</p><p class="game-meta" data-i18n="apps.marks-garage.meta">Машинки · 2–5 років</p>
+<div class="store-row"><a class="store-btn" href="https://play.google.com/store/apps/details?id=com.marksgarage.app" rel="noopener" target="_blank"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3.6 1.8 13.4 12 3.6 22.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2z" fill="#34a853"></path><path d="m16.8 8.6-3.4 3.4 3.4 3.4 3.9-2.2c.8-.5.8-1.7 0-2.2z" fill="#fbbc04"></path><path d="M3.6 22.2 13.4 12l3.4 3.4L5 22.1c-.5.3-1 .3-1.4.1z" fill="#ea4335"></path><path d="M3.6 1.8c.4-.2.9-.2 1.4.1l11.8 6.7-3.4 3.4z" fill="#4285f4"></path></svg><span><small>GET IT ON</small>Google Play</span></a><a class="store-btn" href="https://apps.apple.com/app/id6832036907" rel="noopener" target="_blank"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.72-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.75 2.21 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.88.69 1.19-.02 1.94-1.08 2.66-2.15.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.31-.89-2.32-3.55zM14.17 6.13c.6-.74 1.02-1.76.9-2.78-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.69-.93 2.69.98.08 1.98-.5 2.6-1.23z" fill="currentColor"></path></svg><span><small>Download on the</small>App Store</span></a></div></div>
+</li>
+<li class="game">
+<a aria-hidden="true" class="game-pic" href="apps/mark-the-cat/index.html" tabindex="-1"><img alt="" height="450" loading="lazy" src="../assets/scenes/mark-the-cat.webp" width="800"/></a>
+<div class="game-body"><h3><a data-i18n="apps.mark-the-cat.name" href="apps/mark-the-cat/index.html">Котик Марк</a></h3>
+<p data-i18n="apps.mark-the-cat.tagline">30 лагідних розвивальних ігор на зеленому острові</p><p class="game-meta" data-i18n="apps.mark-the-cat.meta">30 ігор · 2–5 років</p>
+<div class="store-row"><a class="store-btn" href="https://play.google.com/store/apps/details?id=com.markthecat.games" rel="noopener" target="_blank"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3.6 1.8 13.4 12 3.6 22.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2z" fill="#34a853"></path><path d="m16.8 8.6-3.4 3.4 3.4 3.4 3.9-2.2c.8-.5.8-1.7 0-2.2z" fill="#fbbc04"></path><path d="M3.6 22.2 13.4 12l3.4 3.4L5 22.1c-.5.3-1 .3-1.4.1z" fill="#ea4335"></path><path d="M3.6 1.8c.4-.2.9-.2 1.4.1l11.8 6.7-3.4 3.4z" fill="#4285f4"></path></svg><span><small>GET IT ON</small>Google Play</span></a><a class="store-btn" href="https://apps.apple.com/app/id6832004514" rel="noopener" target="_blank"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.72-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.75 2.21 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.88.69 1.19-.02 1.94-1.08 2.66-2.15.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.31-.89-2.32-3.55zM14.17 6.13c.6-.74 1.02-1.76.9-2.78-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.69-.93 2.69.98.08 1.98-.5 2.6-1.23z" fill="currentColor"></path></svg><span><small>Download on the</small>App Store</span></a></div></div>
+</li>
+<li class="game">
+<a aria-hidden="true" class="game-pic" href="apps/marks-art/index.html" tabindex="-1"><img alt="" height="450" loading="lazy" src="../assets/scenes/marks-art.webp" width="800"/></a>
+<div class="game-body"><h3><a data-i18n="apps.marks-art.name" href="apps/marks-art/index.html">Малювалка Марка</a></h3>
+<p data-i18n="apps.marks-art.tagline">Розмальовки, що оживають</p><p class="game-meta" data-i18n="apps.marks-art.meta">Розмальовки · 2–5 років</p>
+<div class="store-row"><a class="store-btn" href="https://play.google.com/store/apps/details?id=com.markthecat.coloring" rel="noopener" target="_blank"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3.6 1.8 13.4 12 3.6 22.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2z" fill="#34a853"></path><path d="m16.8 8.6-3.4 3.4 3.4 3.4 3.9-2.2c.8-.5.8-1.7 0-2.2z" fill="#fbbc04"></path><path d="M3.6 22.2 13.4 12l3.4 3.4L5 22.1c-.5.3-1 .3-1.4.1z" fill="#ea4335"></path><path d="M3.6 1.8c.4-.2.9-.2 1.4.1l11.8 6.7-3.4 3.4z" fill="#4285f4"></path></svg><span><small>GET IT ON</small>Google Play</span></a><a class="store-btn" href="https://apps.apple.com/app/id6832006960" rel="noopener" target="_blank"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.72-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.75 2.21 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.88.69 1.19-.02 1.94-1.08 2.66-2.15.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.31-.89-2.32-3.55zM14.17 6.13c.6-.74 1.02-1.76.9-2.78-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.69-.93 2.69.98.08 1.98-.5 2.6-1.23z" fill="currentColor"></path></svg><span><small>Download on the</small>App Store</span></a></div></div>
+</li>
+<li class="game">
+<a aria-hidden="true" class="game-pic" href="apps/marks-home/index.html" tabindex="-1"><img alt="" height="450" loading="lazy" src="../assets/scenes/marks-home.webp" width="800"/></a>
+<div class="game-body"><h3><a data-i18n="apps.marks-home.name" href="apps/marks-home/index.html">Дім Марка</a></h3>
+<p data-i18n="apps.marks-home.tagline">«Я вже великий — я допомагаю!» Затишна гра про дім</p><p class="game-meta" data-i18n="apps.marks-home.meta">Помічник удома · 2–5 років</p>
+<div class="store-row"><a class="store-btn" href="https://play.google.com/store/apps/details?id=com.markthecat.home" rel="noopener" target="_blank"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3.6 1.8 13.4 12 3.6 22.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2z" fill="#34a853"></path><path d="m16.8 8.6-3.4 3.4 3.4 3.4 3.9-2.2c.8-.5.8-1.7 0-2.2z" fill="#fbbc04"></path><path d="M3.6 22.2 13.4 12l3.4 3.4L5 22.1c-.5.3-1 .3-1.4.1z" fill="#ea4335"></path><path d="M3.6 1.8c.4-.2.9-.2 1.4.1l11.8 6.7-3.4 3.4z" fill="#4285f4"></path></svg><span><small>GET IT ON</small>Google Play</span></a><span class="store-btn off"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.72-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.75 2.21 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.88.69 1.19-.02 1.94-1.08 2.66-2.15.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.31-.89-2.32-3.55zM14.17 6.13c.6-.74 1.02-1.76.9-2.78-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.69-.93 2.69.98.08 1.98-.5 2.6-1.23z" fill="currentColor"></path></svg><span><small>iPhone · iPad</small><span data-i18n="app.appstore_soon">App Store — незабаром</span></span></span></div></div>
+</li>
+<li class="game">
+<a aria-hidden="true" class="game-pic" href="apps/marks-trains/index.html" tabindex="-1"><img alt="" height="450" loading="lazy" src="../assets/scenes/marks-trains.webp" width="800"/></a>
+<div class="game-body"><h3><a data-i18n="apps.marks-trains.name" href="apps/marks-trains/index.html">Потяги Марка</a></h3>
+<p data-i18n="apps.marks-trains.tagline">Збери потяг, причепи вагони — і в дорогу!</p><p class="game-meta" data-i18n="apps.marks-trains.meta">Залізниця · 2–5 років</p>
+<div class="store-row"><a class="store-btn" href="https://play.google.com/store/apps/details?id=com.markthecat.trains" rel="noopener" target="_blank"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3.6 1.8 13.4 12 3.6 22.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2z" fill="#34a853"></path><path d="m16.8 8.6-3.4 3.4 3.4 3.4 3.9-2.2c.8-.5.8-1.7 0-2.2z" fill="#fbbc04"></path><path d="M3.6 22.2 13.4 12l3.4 3.4L5 22.1c-.5.3-1 .3-1.4.1z" fill="#ea4335"></path><path d="M3.6 1.8c.4-.2.9-.2 1.4.1l11.8 6.7-3.4 3.4z" fill="#4285f4"></path></svg><span><small>GET IT ON</small>Google Play</span></a><a class="store-btn" href="https://apps.apple.com/app/id6840070068" rel="noopener" target="_blank"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.72-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.75 2.21 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.88.69 1.19-.02 1.94-1.08 2.66-2.15.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.31-.89-2.32-3.55zM14.17 6.13c.6-.74 1.02-1.76.9-2.78-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.69-.93 2.69.98.08 1.98-.5 2.6-1.23z" fill="currentColor"></path></svg><span><small>Download on the</small>App Store</span></a></div></div>
+</li>
 </ul>
-</div>
-<!-- 3D-орбіта: Марк і його ігри -->
-<div aria-label="Mark the Cat apps" class="orbit-stage rise rise-2">
-<div class="orbit-tilt">
-<div class="orbit-glow"></div>
-<div class="orbit-island"></div>
-<span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span><span class="bubble b4"></span>
-<img alt="Mark the Cat" class="octo-hero mark-hero" height="520" src="../assets/mark/host_wave.webp" width="400"/>
-<div class="orbit"><div class="orbit-ring">
-<a aria-label="TwoMeows" class="orbit-item" href="apps/twomeows/index.html" style="--a:0.0deg"><span class="orbit-face"><img alt="" height="92" src="../apps/twomeows/media/icon.webp" width="92"/></span></a>
-<a aria-label="Mark's Garage" class="orbit-item" href="apps/marks-garage/index.html" style="--a:60.0deg"><span class="orbit-face"><img alt="" height="92" src="../apps/marks-garage/media/icon.webp" width="92"/></span></a>
-<a aria-label="Mark the Cat" class="orbit-item" href="apps/mark-the-cat/index.html" style="--a:120.0deg"><span class="orbit-face"><img alt="" height="92" src="../apps/mark-the-cat/media/icon.webp" width="92"/></span></a>
-<a aria-label="Mark's Art" class="orbit-item" href="apps/marks-art/index.html" style="--a:180.0deg"><span class="orbit-face"><img alt="" height="92" src="../apps/marks-art/media/icon.webp" width="92"/></span></a>
-<a aria-label="Mark's Home" class="orbit-item" href="apps/marks-home/index.html" style="--a:240.0deg"><span class="orbit-face"><img alt="" height="92" src="../apps/marks-home/media/icon.webp" width="92"/></span></a>
-<a aria-label="Mark's Trains" class="orbit-item" href="apps/marks-trains/index.html" style="--a:300.0deg"><span class="orbit-face"><img alt="" height="92" src="../apps/marks-trains/media/icon.webp" width="92"/></span></a>
-</div></div>
-</div>
+<p class="eu" data-i18n="app.appstore_eu">У країнах ЄС версія для App Store поки що недоступна.</p>
 </div>
 </section>
-<!-- ═══ 2. Полиця застосунків (книжечки) ═══ -->
-<section class="section" data-cat-section="apps" id="apps">
-<div class="section-inner reveal">
-<h2 data-i18n="shelf.title">Наша полиця застосунків 📚</h2>
-<p class="section-lead" data-i18n="shelf.lead">Кожен застосунок — як маленька книжечка зі своєю пригодою. Натисніть на книжечку, щоб відкрити її.</p>
-<div class="shelf">
-<div class="shelf-track">
-<div class="shelf-set">
-<a class="book" href="apps/twomeows/index.html" style="--book-a:#7c6bd6;--book-b:#3b2f8f"><div class="book-3d"><img alt="" class="book-cover-img" decoding="async" height="560" src="../apps/twomeows/media/cover.webp" width="560"/><span class="book-gloss"></span><img alt="" class="book-badge" height="52" src="../apps/twomeows/media/icon.webp" width="52"/></div><div class="book-cap"><h3 data-i18n="apps.twomeows.name">TwoMeows</h3><p class="book-meta" data-i18n="apps.twomeows.meta">📚 Казки · 2–7 років</p><span class="plat-chips"><span class="status status-live"><b>Android</b><span data-i18n="st.live">доступно</span></span><span class="status status-live"><b>iOS</b><span data-i18n="st.live">доступно</span></span></span></div></a>
-<a class="book" href="apps/marks-garage/index.html" style="--book-a:#f07a1a;--book-b:#8a3d00"><div class="book-3d"><img alt="" class="book-cover-img" decoding="async" height="560" src="../apps/marks-garage/media/cover.webp" width="560"/><span class="book-gloss"></span><img alt="" class="book-badge" height="52" src="../apps/marks-garage/media/icon.webp" width="52"/></div><div class="book-cap"><h3 data-i18n="apps.marks-garage.name">Гараж Марка</h3><p class="book-meta" data-i18n="apps.marks-garage.meta">🚜 Машинки · 2–5 років</p><span class="plat-chips"><span class="status status-live"><b>Android</b><span data-i18n="st.live">доступно</span></span><span class="status status-live"><b>iOS</b><span data-i18n="st.live">доступно</span></span></span></div></a>
-<a class="book" href="apps/mark-the-cat/index.html" style="--book-a:#3fae5a;--book-b:#1f6b33"><div class="book-3d"><img alt="" class="book-cover-img" decoding="async" height="560" src="../apps/mark-the-cat/media/cover.webp" width="560"/><span class="book-gloss"></span><img alt="" class="book-badge" height="52" src="../apps/mark-the-cat/media/icon.webp" width="52"/></div><div class="book-cap"><h3 data-i18n="apps.mark-the-cat.name">Котик Марк</h3><p class="book-meta" data-i18n="apps.mark-the-cat.meta">🧩 30 ігор · 2–5 років</p><span class="plat-chips"><span class="status status-live"><b>Android</b><span data-i18n="st.live">доступно</span></span><span class="status status-live"><b>iOS</b><span data-i18n="st.live">доступно</span></span></span></div></a>
-<a class="book" href="apps/marks-art/index.html" style="--book-a:#e5484d;--book-b:#9c1f25"><div class="book-3d"><img alt="" class="book-cover-img" decoding="async" height="560" src="../apps/marks-art/media/cover.webp" width="560"/><span class="book-gloss"></span><img alt="" class="book-badge" height="52" src="../apps/marks-art/media/icon.webp" width="52"/></div><div class="book-cap"><h3 data-i18n="apps.marks-art.name">Малювалка Марка</h3><p class="book-meta" data-i18n="apps.marks-art.meta">🎨 Розмальовки · 2–5 років</p><span class="plat-chips"><span class="status status-live"><b>Android</b><span data-i18n="st.live">доступно</span></span><span class="status status-live"><b>iOS</b><span data-i18n="st.live">доступно</span></span></span></div></a>
-<a class="book" href="apps/marks-home/index.html" style="--book-a:#2fa3c7;--book-b:#16627a"><div class="book-3d"><img alt="" class="book-cover-img" decoding="async" height="560" src="../apps/marks-home/media/cover.webp" width="560"/><span class="book-gloss"></span><img alt="" class="book-badge" height="52" src="../apps/marks-home/media/icon.webp" width="52"/></div><div class="book-cap"><h3 data-i18n="apps.marks-home.name">Дім Марка</h3><p class="book-meta" data-i18n="apps.marks-home.meta">🏠 Помічник удома · 2–5 років</p><span class="plat-chips"><span class="status status-live"><b>Android</b><span data-i18n="st.live">доступно</span></span><span class="status status-soon"><b>iOS</b><span data-i18n="st.soon">незабаром</span></span></span></div></a>
-<a class="book" href="apps/marks-trains/index.html" style="--book-a:#2e9e57;--book-b:#1d5f35"><div class="book-3d"><img alt="" class="book-cover-img" decoding="async" height="560" src="../apps/marks-trains/media/cover.webp" width="560"/><span class="book-gloss"></span><img alt="" class="book-badge" height="52" src="../apps/marks-trains/media/icon.webp" width="52"/></div><div class="book-cap"><h3 data-i18n="apps.marks-trains.name">Потяги Марка</h3><p class="book-meta" data-i18n="apps.marks-trains.meta">🚂 Залізниця · 2–5 років</p><span class="plat-chips"><span class="status status-live"><b>Android</b><span data-i18n="st.live">доступно</span></span><span class="status status-live"><b>iOS</b><span data-i18n="st.live">доступно</span></span></span></div></a>
-<a class="book" href="apps/twomeows/index.html" style="--book-a:#7c6bd6;--book-b:#3b2f8f"><div class="book-3d"><img alt="" class="book-cover-img" decoding="async" height="560" src="../apps/twomeows/media/cover.webp" width="560"/><span class="book-gloss"></span><img alt="" class="book-badge" height="52" src="../apps/twomeows/media/icon.webp" width="52"/></div><div class="book-cap"><h3 data-i18n="apps.twomeows.name">TwoMeows</h3><p class="book-meta" data-i18n="apps.twomeows.meta">📚 Казки · 2–7 років</p><span class="plat-chips"><span class="status status-live"><b>Android</b><span data-i18n="st.live">доступно</span></span><span class="status status-live"><b>iOS</b><span data-i18n="st.live">доступно</span></span></span></div></a>
-<a class="book" href="apps/marks-garage/index.html" style="--book-a:#f07a1a;--book-b:#8a3d00"><div class="book-3d"><img alt="" class="book-cover-img" decoding="async" height="560" src="../apps/marks-garage/media/cover.webp" width="560"/><span class="book-gloss"></span><img alt="" class="book-badge" height="52" src="../apps/marks-garage/media/icon.webp" width="52"/></div><div class="book-cap"><h3 data-i18n="apps.marks-garage.name">Гараж Марка</h3><p class="book-meta" data-i18n="apps.marks-garage.meta">🚜 Машинки · 2–5 років</p><span class="plat-chips"><span class="status status-live"><b>Android</b><span data-i18n="st.live">доступно</span></span><span class="status status-live"><b>iOS</b><span data-i18n="st.live">доступно</span></span></span></div></a>
-<a class="book" href="apps/mark-the-cat/index.html" style="--book-a:#3fae5a;--book-b:#1f6b33"><div class="book-3d"><img alt="" class="book-cover-img" decoding="async" height="560" src="../apps/mark-the-cat/media/cover.webp" width="560"/><span class="book-gloss"></span><img alt="" class="book-badge" height="52" src="../apps/mark-the-cat/media/icon.webp" width="52"/></div><div class="book-cap"><h3 data-i18n="apps.mark-the-cat.name">Котик Марк</h3><p class="book-meta" data-i18n="apps.mark-the-cat.meta">🧩 30 ігор · 2–5 років</p><span class="plat-chips"><span class="status status-live"><b>Android</b><span data-i18n="st.live">доступно</span></span><span class="status status-live"><b>iOS</b><span data-i18n="st.live">доступно</span></span></span></div></a>
-<a class="book" href="apps/marks-art/index.html" style="--book-a:#e5484d;--book-b:#9c1f25"><div class="book-3d"><img alt="" class="book-cover-img" decoding="async" height="560" src="../apps/marks-art/media/cover.webp" width="560"/><span class="book-gloss"></span><img alt="" class="book-badge" height="52" src="../apps/marks-art/media/icon.webp" width="52"/></div><div class="book-cap"><h3 data-i18n="apps.marks-art.name">Малювалка Марка</h3><p class="book-meta" data-i18n="apps.marks-art.meta">🎨 Розмальовки · 2–5 років</p><span class="plat-chips"><span class="status status-live"><b>Android</b><span data-i18n="st.live">доступно</span></span><span class="status status-live"><b>iOS</b><span data-i18n="st.live">доступно</span></span></span></div></a>
-<a class="book" href="apps/marks-home/index.html" style="--book-a:#2fa3c7;--book-b:#16627a"><div class="book-3d"><img alt="" class="book-cover-img" decoding="async" height="560" src="../apps/marks-home/media/cover.webp" width="560"/><span class="book-gloss"></span><img alt="" class="book-badge" height="52" src="../apps/marks-home/media/icon.webp" width="52"/></div><div class="book-cap"><h3 data-i18n="apps.marks-home.name">Дім Марка</h3><p class="book-meta" data-i18n="apps.marks-home.meta">🏠 Помічник удома · 2–5 років</p><span class="plat-chips"><span class="status status-live"><b>Android</b><span data-i18n="st.live">доступно</span></span><span class="status status-soon"><b>iOS</b><span data-i18n="st.soon">незабаром</span></span></span></div></a>
-<a class="book" href="apps/marks-trains/index.html" style="--book-a:#2e9e57;--book-b:#1d5f35"><div class="book-3d"><img alt="" class="book-cover-img" decoding="async" height="560" src="../apps/marks-trains/media/cover.webp" width="560"/><span class="book-gloss"></span><img alt="" class="book-badge" height="52" src="../apps/marks-trains/media/icon.webp" width="52"/></div><div class="book-cap"><h3 data-i18n="apps.marks-trains.name">Потяги Марка</h3><p class="book-meta" data-i18n="apps.marks-trains.meta">🚂 Залізниця · 2–5 років</p><span class="plat-chips"><span class="status status-live"><b>Android</b><span data-i18n="st.live">доступно</span></span><span class="status status-live"><b>iOS</b><span data-i18n="st.live">доступно</span></span></span></div></a>
-</div>
-<div aria-hidden="true" class="shelf-set">
-<a class="book" href="apps/twomeows/index.html" style="--book-a:#7c6bd6;--book-b:#3b2f8f" tabindex="-1"><div class="book-3d"><img alt="" class="book-cover-img" decoding="async" height="560" src="../apps/twomeows/media/cover.webp" width="560"/><span class="book-gloss"></span><img alt="" class="book-badge" height="52" src="../apps/twomeows/media/icon.webp" width="52"/></div><div class="book-cap"><h3 data-i18n="apps.twomeows.name">TwoMeows</h3><p class="book-meta" data-i18n="apps.twomeows.meta">📚 Казки · 2–7 років</p><span class="plat-chips"><span class="status status-live"><b>Android</b><span data-i18n="st.live">доступно</span></span><span class="status status-live"><b>iOS</b><span data-i18n="st.live">доступно</span></span></span></div></a>
-<a class="book" href="apps/marks-garage/index.html" style="--book-a:#f07a1a;--book-b:#8a3d00" tabindex="-1"><div class="book-3d"><img alt="" class="book-cover-img" decoding="async" height="560" src="../apps/marks-garage/media/cover.webp" width="560"/><span class="book-gloss"></span><img alt="" class="book-badge" height="52" src="../apps/marks-garage/media/icon.webp" width="52"/></div><div class="book-cap"><h3 data-i18n="apps.marks-garage.name">Гараж Марка</h3><p class="book-meta" data-i18n="apps.marks-garage.meta">🚜 Машинки · 2–5 років</p><span class="plat-chips"><span class="status status-live"><b>Android</b><span data-i18n="st.live">доступно</span></span><span class="status status-live"><b>iOS</b><span data-i18n="st.live">доступно</span></span></span></div></a>
-<a class="book" href="apps/mark-the-cat/index.html" style="--book-a:#3fae5a;--book-b:#1f6b33" tabindex="-1"><div class="book-3d"><img alt="" class="book-cover-img" decoding="async" height="560" src="../apps/mark-the-cat/media/cover.webp" width="560"/><span class="book-gloss"></span><img alt="" class="book-badge" height="52" src="../apps/mark-the-cat/media/icon.webp" width="52"/></div><div class="book-cap"><h3 data-i18n="apps.mark-the-cat.name">Котик Марк</h3><p class="book-meta" data-i18n="apps.mark-the-cat.meta">🧩 30 ігор · 2–5 років</p><span class="plat-chips"><span class="status status-live"><b>Android</b><span data-i18n="st.live">доступно</span></span><span class="status status-live"><b>iOS</b><span data-i18n="st.live">доступно</span></span></span></div></a>
-<a class="book" href="apps/marks-art/index.html" style="--book-a:#e5484d;--book-b:#9c1f25" tabindex="-1"><div class="book-3d"><img alt="" class="book-cover-img" decoding="async" height="560" src="../apps/marks-art/media/cover.webp" width="560"/><span class="book-gloss"></span><img alt="" class="book-badge" height="52" src="../apps/marks-art/media/icon.webp" width="52"/></div><div class="book-cap"><h3 data-i18n="apps.marks-art.name">Малювалка Марка</h3><p class="book-meta" data-i18n="apps.marks-art.meta">🎨 Розмальовки · 2–5 років</p><span class="plat-chips"><span class="status status-live"><b>Android</b><span data-i18n="st.live">доступно</span></span><span class="status status-live"><b>iOS</b><span data-i18n="st.live">доступно</span></span></span></div></a>
-<a class="book" href="apps/marks-home/index.html" style="--book-a:#2fa3c7;--book-b:#16627a" tabindex="-1"><div class="book-3d"><img alt="" class="book-cover-img" decoding="async" height="560" src="../apps/marks-home/media/cover.webp" width="560"/><span class="book-gloss"></span><img alt="" class="book-badge" height="52" src="../apps/marks-home/media/icon.webp" width="52"/></div><div class="book-cap"><h3 data-i18n="apps.marks-home.name">Дім Марка</h3><p class="book-meta" data-i18n="apps.marks-home.meta">🏠 Помічник удома · 2–5 років</p><span class="plat-chips"><span class="status status-live"><b>Android</b><span data-i18n="st.live">доступно</span></span><span class="status status-soon"><b>iOS</b><span data-i18n="st.soon">незабаром</span></span></span></div></a>
-<a class="book" href="apps/marks-trains/index.html" style="--book-a:#2e9e57;--book-b:#1d5f35" tabindex="-1"><div class="book-3d"><img alt="" class="book-cover-img" decoding="async" height="560" src="../apps/marks-trains/media/cover.webp" width="560"/><span class="book-gloss"></span><img alt="" class="book-badge" height="52" src="../apps/marks-trains/media/icon.webp" width="52"/></div><div class="book-cap"><h3 data-i18n="apps.marks-trains.name">Потяги Марка</h3><p class="book-meta" data-i18n="apps.marks-trains.meta">🚂 Залізниця · 2–5 років</p><span class="plat-chips"><span class="status status-live"><b>Android</b><span data-i18n="st.live">доступно</span></span><span class="status status-live"><b>iOS</b><span data-i18n="st.live">доступно</span></span></span></div></a>
-<a class="book" href="apps/twomeows/index.html" style="--book-a:#7c6bd6;--book-b:#3b2f8f" tabindex="-1"><div class="book-3d"><img alt="" class="book-cover-img" decoding="async" height="560" src="../apps/twomeows/media/cover.webp" width="560"/><span class="book-gloss"></span><img alt="" class="book-badge" height="52" src="../apps/twomeows/media/icon.webp" width="52"/></div><div class="book-cap"><h3 data-i18n="apps.twomeows.name">TwoMeows</h3><p class="book-meta" data-i18n="apps.twomeows.meta">📚 Казки · 2–7 років</p><span class="plat-chips"><span class="status status-live"><b>Android</b><span data-i18n="st.live">доступно</span></span><span class="status status-live"><b>iOS</b><span data-i18n="st.live">доступно</span></span></span></div></a>
-<a class="book" href="apps/marks-garage/index.html" style="--book-a:#f07a1a;--book-b:#8a3d00" tabindex="-1"><div class="book-3d"><img alt="" class="book-cover-img" decoding="async" height="560" src="../apps/marks-garage/media/cover.webp" width="560"/><span class="book-gloss"></span><img alt="" class="book-badge" height="52" src="../apps/marks-garage/media/icon.webp" width="52"/></div><div class="book-cap"><h3 data-i18n="apps.marks-garage.name">Гараж Марка</h3><p class="book-meta" data-i18n="apps.marks-garage.meta">🚜 Машинки · 2–5 років</p><span class="plat-chips"><span class="status status-live"><b>Android</b><span data-i18n="st.live">доступно</span></span><span class="status status-live"><b>iOS</b><span data-i18n="st.live">доступно</span></span></span></div></a>
-<a class="book" href="apps/mark-the-cat/index.html" style="--book-a:#3fae5a;--book-b:#1f6b33" tabindex="-1"><div class="book-3d"><img alt="" class="book-cover-img" decoding="async" height="560" src="../apps/mark-the-cat/media/cover.webp" width="560"/><span class="book-gloss"></span><img alt="" class="book-badge" height="52" src="../apps/mark-the-cat/media/icon.webp" width="52"/></div><div class="book-cap"><h3 data-i18n="apps.mark-the-cat.name">Котик Марк</h3><p class="book-meta" data-i18n="apps.mark-the-cat.meta">🧩 30 ігор · 2–5 років</p><span class="plat-chips"><span class="status status-live"><b>Android</b><span data-i18n="st.live">доступно</span></span><span class="status status-live"><b>iOS</b><span data-i18n="st.live">доступно</span></span></span></div></a>
-<a class="book" href="apps/marks-art/index.html" style="--book-a:#e5484d;--book-b:#9c1f25" tabindex="-1"><div class="book-3d"><img alt="" class="book-cover-img" decoding="async" height="560" src="../apps/marks-art/media/cover.webp" width="560"/><span class="book-gloss"></span><img alt="" class="book-badge" height="52" src="../apps/marks-art/media/icon.webp" width="52"/></div><div class="book-cap"><h3 data-i18n="apps.marks-art.name">Малювалка Марка</h3><p class="book-meta" data-i18n="apps.marks-art.meta">🎨 Розмальовки · 2–5 років</p><span class="plat-chips"><span class="status status-live"><b>Android</b><span data-i18n="st.live">доступно</span></span><span class="status status-live"><b>iOS</b><span data-i18n="st.live">доступно</span></span></span></div></a>
-<a class="book" href="apps/marks-home/index.html" style="--book-a:#2fa3c7;--book-b:#16627a" tabindex="-1"><div class="book-3d"><img alt="" class="book-cover-img" decoding="async" height="560" src="../apps/marks-home/media/cover.webp" width="560"/><span class="book-gloss"></span><img alt="" class="book-badge" height="52" src="../apps/marks-home/media/icon.webp" width="52"/></div><div class="book-cap"><h3 data-i18n="apps.marks-home.name">Дім Марка</h3><p class="book-meta" data-i18n="apps.marks-home.meta">🏠 Помічник удома · 2–5 років</p><span class="plat-chips"><span class="status status-live"><b>Android</b><span data-i18n="st.live">доступно</span></span><span class="status status-soon"><b>iOS</b><span data-i18n="st.soon">незабаром</span></span></span></div></a>
-<a class="book" href="apps/marks-trains/index.html" style="--book-a:#2e9e57;--book-b:#1d5f35" tabindex="-1"><div class="book-3d"><img alt="" class="book-cover-img" decoding="async" height="560" src="../apps/marks-trains/media/cover.webp" width="560"/><span class="book-gloss"></span><img alt="" class="book-badge" height="52" src="../apps/marks-trains/media/icon.webp" width="52"/></div><div class="book-cap"><h3 data-i18n="apps.marks-trains.name">Потяги Марка</h3><p class="book-meta" data-i18n="apps.marks-trains.meta">🚂 Залізниця · 2–5 років</p><span class="plat-chips"><span class="status status-live"><b>Android</b><span data-i18n="st.live">доступно</span></span><span class="status status-live"><b>iOS</b><span data-i18n="st.live">доступно</span></span></span></div></a>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- ═══ 3. YouTube-канали різними мовами ═══ -->
-<section class="section" id="youtube">
-<div class="section-inner reveal">
-<h2 data-i18n="yt.title">Дивіться Марка на YouTube ▶</h2>
-<p class="section-lead" data-i18n="yt.lead">Спокійні навчальні відео для малюків. Оберіть мову.</p>
-<div class="yt-grid">
-<a class="yt-card" href="https://www.youtube.com/@MarkTheCatKids" rel="noopener" target="_blank"><span class="yt-art"><img alt="" loading="lazy" src="../assets/mark/host_wave.webp"/><b>EN</b></span><span class="yt-lang" data-i18n="yt.en">Англійською</span><strong>Mark the Cat</strong><span class="yt-go"><i aria-hidden="true"></i><span data-i18n="yt.open">Відкрити канал</span></span></a>
-<a class="yt-card" href="https://www.youtube.com/@KocurMarkSK" rel="noopener" target="_blank"><span class="yt-art"><img alt="" loading="lazy" src="../assets/mark/home_cheer.webp"/><b>SK</b></span><span class="yt-lang" data-i18n="yt.sk">Словацькою</span><strong>Kocúr Mark</strong><span class="yt-go"><i aria-hidden="true"></i><span data-i18n="yt.open">Відкрити канал</span></span></a>
-<a class="yt-card" href="https://www.youtube.com/@KocourMarkCZ" rel="noopener" target="_blank"><span class="yt-art"><img alt="" loading="lazy" src="../assets/mark/trains_wave.webp"/><b>CZ</b></span><span class="yt-lang" data-i18n="yt.cs">Чеською</span><strong>Kocour Mark</strong><span class="yt-go"><i aria-hidden="true"></i><span data-i18n="yt.open">Відкрити канал</span></span></a>
-</div>
-</div>
-</section>
-<!-- ═══ 4. Серія застосунків «Пригоди кота Марка» (герой серії, а не обличчя сайту) ═══ -->
-<section class="section" id="mark">
-<div class="section-inner reveal">
-<p class="series-badge"><span data-i18n="mark.badge">Знайомтеся, Марк</span></p>
-<h2 data-i18n="mark.title">Пригоди кота Марка 🐱</h2>
-<p class="section-lead" data-i18n="mark.lead">Рудий кіт у круглих окулярах — добрий дорослий друг малюка: він не перевіряє й не сварить, а кличе допомогти, підказує, коли дитина замислилася, і радіє кожному успіху. У кожному застосунку в нього своя роль.</p>
-<div class="mark-grid">
-<a class="mark-tile" href="apps/twomeows/index.html"><div class="mark-tile-img"><img alt="" loading="lazy" src="../assets/mark/teacher_heart.webp"/></div><h3 data-i18n="mark.r1t">Учитель</h3><p data-i18n="mark.r1d">Читає казки й показує нові слова в TwoMeows</p></a>
-<a class="mark-tile" href="apps/marks-garage/index.html"><div class="mark-tile-img"><img alt="" loading="lazy" src="../assets/mark/mechanic.webp"/></div><h3 data-i18n="mark.r2t">Механік</h3><p data-i18n="mark.r2d">Збирає й миє машини в «Гаражі Марка»</p></a>
-<a class="mark-tile" href="apps/mark-the-cat/index.html"><div class="mark-tile-img"><img alt="" loading="lazy" src="../assets/mark/host_fly.webp"/></div><h3 data-i18n="mark.r3t">Ведучий</h3><p data-i18n="mark.r3d">Прилітає на повітряній кульці в «Котику Марку»</p></a>
-<a class="mark-tile" href="apps/marks-art/index.html"><div class="mark-tile-img"><img alt="" loading="lazy" src="../assets/mark/artist_hello.webp"/></div><h3 data-i18n="mark.r4t">Художник</h3><p data-i18n="mark.r4d">Оживляє малюнки в «Малювалці Марка»</p></a>
-<a class="mark-tile" href="apps/marks-home/index.html"><div class="mark-tile-img"><img alt="" loading="lazy" src="../assets/mark/home_cheer.webp"/></div><h3 data-i18n="mark.r5t">Помічник удома</h3><p data-i18n="mark.r5d">Прибирає разом із дитиною в «Домі Марка»</p></a>
-<a class="mark-tile" href="apps/marks-trains/index.html"><div class="mark-tile-img"><img alt="" loading="lazy" src="../assets/mark/trains_cheer.webp"/></div><h3 data-i18n="mark.r6t">Машиніст</h3><p data-i18n="mark.r6d">Водить потяги разом із дитиною в «Потягах Марка»</p></a>
-</div>
-<p class="motto" data-i18n="mark.motto">«У тебе все вийде — Марк поруч».</p>
-<div class="stats stats-after">
-<div class="stat"><b data-count="6">6</b><span data-i18n="studio.s1">застосунків</span></div>
-<div class="stat"><b data-count="17">17</b><span data-i18n="studio.s2">мов</span></div>
-<div class="stat"><b data-count="2">2</b><span data-i18n="studio.s3">платформи</span></div>
-<div class="stat"><b>2–7</b><span data-i18n="studio.s4">років</span></div>
-<div class="stat"><b>0</b><span data-i18n="studio.s5">реклами</span></div>
-</div>
-</div>
-</section>
-<!-- ═══ 5. Відео ═══ -->
-<section class="section" data-cat-section="videos" id="videos">
-<div class="section-inner reveal">
-<h2 data-i18n="video.title">Подивіться, як граються 🎬</h2>
-<p class="section-lead" data-i18n="video.lead">Короткий ролик з усіх наших застосунків. Натисніть на застосунок нижче, щоб перейти до його частини.</p>
+<!-- ═══ 3. Шоурил ═══ -->
+<section class="show" id="videos">
+<div class="in">
+<div class="lead"><h2 data-i18n="video.title">Подивіться, як граються</h2><p data-i18n="video.lead">Короткий ролик з усіх наших застосунків. Натисніть на застосунок нижче, щоб перейти до його частини.</p></div>
 <div class="reel" data-chapters='[{"app": "intro", "t": 0.0, "poster": 1.15}, {"app": "twomeows", "t": 2.3}, {"app": "marks-garage", "t": 5.9}, {"app": "mark-the-cat", "t": 12.45}, {"app": "marks-art", "t": 18.0}, {"app": "marks-home", "t": 24.8}, {"app": "outro", "t": 32.15}]'>
-<video id="reel-video" loop="" muted="" playsinline="" poster="../assets/video/showreel.jpg?v=202612281703" preload="metadata">
-<source src="../assets/video/showreel.mp4?v=202612281703" type="video/mp4"/>
+<video id="reel-video" loop="" muted="" playsinline="" poster="../assets/video/showreel.jpg?v=202612281712" preload="metadata">
+<source src="../assets/video/showreel.mp4?v=202612281712" type="video/mp4"/>
 </video>
 <div aria-live="polite" class="reel-label"><img alt="" src=""/><span></span></div>
 <button aria-label="Play / pause" class="reel-play" type="button">❚❚</button>
@@ -202,117 +155,37 @@
 <button class="reel-chip" data-app="marks-art" data-t="18.0" type="button"><img alt="" height="30" src="../apps/marks-art/media/icon.webp" width="30"/><span data-i18n="apps.marks-art.name">Малювалка Марка</span></button>
 <button class="reel-chip" data-app="marks-home" data-t="24.8" type="button"><img alt="" height="30" src="../apps/marks-home/media/icon.webp" width="30"/><span data-i18n="apps.marks-home.name">Дім Марка</span></button>
 </div>
-<p class="reel-note" data-i18n="video.full">Повні трейлери зі звуком — на сторінці кожного застосунку.</p>
 </div>
 </section>
-<!-- ═══ 6. Картки застосунків ═══ -->
-<section class="section" data-cat-section="explore" id="explore">
-<div class="section-inner reveal">
-<h2 data-i18n="apps.title">Знайомтеся ближче 🐾</h2>
-<p class="section-lead" data-i18n="apps.lead">Що всередині, для кого і де знайти.</p>
-<div class="apps-grid">
-<article class="app-card" style="--app-a:#7c6bd6;--app-b:#a9d3e9">
-<div class="app-card-art"><img alt="" height="500" loading="lazy" src="../apps/twomeows/media/feature.webp" width="1024"/><span class="plat-chips"><span class="status status-live"><b>Android</b><span data-i18n="st.live">доступно</span></span><span class="status status-live"><b>iOS</b><span data-i18n="st.live">доступно</span></span></span></div>
-<div class="app-card-body">
-<div class="app-card-head"><img alt="" class="app-card-icon" height="76" src="../apps/twomeows/media/icon.webp" width="76"/>
-<div><h3><a class="link-cover" data-i18n="apps.twomeows.name" href="apps/twomeows/index.html" style="color:inherit;text-decoration:none">TwoMeows</a></h3><span class="meta" data-i18n="apps.twomeows.meta">📚 Казки · 2–7 років</span></div></div>
-<p class="app-card-tagline" data-i18n="apps.twomeows.tagline">Двомовні аудіоказки, що вчать другої мови</p>
-<p class="app-card-price"><span aria-hidden="true">💳 </span><span data-i18n="apps.twomeows.price">5 казок безкоштовно, далі — підписка</span></p>
-<div class="app-card-actions"><a class="btn btn-violet btn-sm" data-i18n="apps.more" href="apps/twomeows/index.html">Детальніше →</a></div>
-<div class="app-card-privacy"><span data-i18n="apps.privacy">Конфіденційність:</span><a data-i18n="apps.android" href="../apps/twomeows/privacy-android.html">Android</a><a data-i18n="apps.ios" href="../apps/twomeows/privacy-ios.html">iOS</a>· <a data-i18n="apps.support" href="../apps/twomeows/support.html">Підтримка</a></div>
-</div>
-</article>
-<article class="app-card" style="--app-a:#f07a1a;--app-b:#6fd2ff">
-<div class="app-card-art"><img alt="" height="500" loading="lazy" src="../apps/marks-garage/media/feature.webp" width="1024"/><span class="plat-chips"><span class="status status-live"><b>Android</b><span data-i18n="st.live">доступно</span></span><span class="status status-live"><b>iOS</b><span data-i18n="st.live">доступно</span></span></span></div>
-<div class="app-card-body">
-<div class="app-card-head"><img alt="" class="app-card-icon" height="76" src="../apps/marks-garage/media/icon.webp" width="76"/>
-<div><h3><a class="link-cover" data-i18n="apps.marks-garage.name" href="apps/marks-garage/index.html" style="color:inherit;text-decoration:none">Гараж Марка</a></h3><span class="meta" data-i18n="apps.marks-garage.meta">🚜 Машинки · 2–5 років</span></div></div>
-<p class="app-card-tagline" data-i18n="apps.marks-garage.tagline">Збери машину, заправ, попрацюй і помий!</p>
-<p class="app-card-price"><span aria-hidden="true">💳 </span><span data-i18n="apps.marks-garage.price">5 рівнів безкоштовно, далі — підписка</span></p>
-<div class="app-card-actions"><a class="btn btn-violet btn-sm" data-i18n="apps.more" href="apps/marks-garage/index.html">Детальніше →</a></div>
-<div class="app-card-privacy"><span data-i18n="apps.privacy">Конфіденційність:</span><a data-i18n="apps.android" href="../apps/marks-garage/privacy-android.html">Android</a><a data-i18n="apps.ios" href="../apps/marks-garage/privacy-ios.html">iOS</a>· <a data-i18n="apps.support" href="../apps/marks-garage/support.html">Підтримка</a></div>
-</div>
-</article>
-<article class="app-card" style="--app-a:#3fae5a;--app-b:#bfe9a8">
-<div class="app-card-art"><img alt="" height="500" loading="lazy" src="../apps/mark-the-cat/media/feature.webp" width="1024"/><span class="plat-chips"><span class="status status-live"><b>Android</b><span data-i18n="st.live">доступно</span></span><span class="status status-live"><b>iOS</b><span data-i18n="st.live">доступно</span></span></span></div>
-<div class="app-card-body">
-<div class="app-card-head"><img alt="" class="app-card-icon" height="76" src="../apps/mark-the-cat/media/icon.webp" width="76"/>
-<div><h3><a class="link-cover" data-i18n="apps.mark-the-cat.name" href="apps/mark-the-cat/index.html" style="color:inherit;text-decoration:none">Котик Марк</a></h3><span class="meta" data-i18n="apps.mark-the-cat.meta">🧩 30 ігор · 2–5 років</span></div></div>
-<p class="app-card-tagline" data-i18n="apps.mark-the-cat.tagline">30 лагідних розвивальних ігор на зеленому острові</p>
-<p class="app-card-price"><span aria-hidden="true">💳 </span><span data-i18n="apps.mark-the-cat.price">3 гри безкоштовно, усі 30 — за підпискою</span></p>
-<div class="app-card-actions"><a class="btn btn-violet btn-sm" data-i18n="apps.more" href="apps/mark-the-cat/index.html">Детальніше →</a></div>
-<div class="app-card-privacy"><span data-i18n="apps.privacy">Конфіденційність:</span><a data-i18n="apps.android" href="../apps/mark-the-cat/privacy-android.html">Android</a><a data-i18n="apps.ios" href="../apps/mark-the-cat/privacy-ios.html">iOS</a>· <a data-i18n="apps.support" href="../apps/mark-the-cat/support.html">Підтримка</a></div>
-</div>
-</article>
-<article class="app-card" style="--app-a:#e5484d;--app-b:#ffe3b8">
-<div class="app-card-art"><img alt="" height="500" loading="lazy" src="../apps/marks-art/media/feature.webp" width="1024"/><span class="plat-chips"><span class="status status-live"><b>Android</b><span data-i18n="st.live">доступно</span></span><span class="status status-live"><b>iOS</b><span data-i18n="st.live">доступно</span></span></span></div>
-<div class="app-card-body">
-<div class="app-card-head"><img alt="" class="app-card-icon" height="76" src="../apps/marks-art/media/icon.webp" width="76"/>
-<div><h3><a class="link-cover" data-i18n="apps.marks-art.name" href="apps/marks-art/index.html" style="color:inherit;text-decoration:none">Малювалка Марка</a></h3><span class="meta" data-i18n="apps.marks-art.meta">🎨 Розмальовки · 2–5 років</span></div></div>
-<p class="app-card-tagline" data-i18n="apps.marks-art.tagline">Розмальовки, що оживають</p>
-<p class="app-card-price"><span aria-hidden="true">💳 </span><span data-i18n="apps.marks-art.price">10 малюнків безкоштовно, далі — підписка</span></p>
-<div class="app-card-actions"><a class="btn btn-violet btn-sm" data-i18n="apps.more" href="apps/marks-art/index.html">Детальніше →</a></div>
-<div class="app-card-privacy"><span data-i18n="apps.privacy">Конфіденційність:</span><a data-i18n="apps.android" href="../apps/marks-art/privacy-android.html">Android</a><a data-i18n="apps.ios" href="../apps/marks-art/privacy-ios.html">iOS</a>· <a data-i18n="apps.support" href="../apps/marks-art/support.html">Підтримка</a></div>
-</div>
-</article>
-<article class="app-card" style="--app-a:#2fa3c7;--app-b:#ffe9c9">
-<div class="app-card-art"><img alt="" height="500" loading="lazy" src="../apps/marks-home/media/feature.webp" width="1024"/><span class="plat-chips"><span class="status status-live"><b>Android</b><span data-i18n="st.live">доступно</span></span><span class="status status-soon"><b>iOS</b><span data-i18n="st.soon">незабаром</span></span></span></div>
-<div class="app-card-body">
-<div class="app-card-head"><img alt="" class="app-card-icon" height="76" src="../apps/marks-home/media/icon.webp" width="76"/>
-<div><h3><a class="link-cover" data-i18n="apps.marks-home.name" href="apps/marks-home/index.html" style="color:inherit;text-decoration:none">Дім Марка</a></h3><span class="meta" data-i18n="apps.marks-home.meta">🏠 Помічник удома · 2–5 років</span></div></div>
-<p class="app-card-tagline" data-i18n="apps.marks-home.tagline">«Я вже великий — я допомагаю!» Затишна гра про дім</p>
-<p class="app-card-price"><span aria-hidden="true">💳 </span><span data-i18n="apps.marks-home.price">3 кімнати безкоштовно, далі — підписка</span></p>
-<div class="app-card-actions"><a class="btn btn-violet btn-sm" data-i18n="apps.more" href="apps/marks-home/index.html">Детальніше →</a></div>
-<div class="app-card-privacy"><span data-i18n="apps.privacy">Конфіденційність:</span><a data-i18n="apps.android" href="../apps/marks-home/privacy-android.html">Android</a><a data-i18n="apps.ios" href="../apps/marks-home/privacy-ios.html">iOS</a>· <a data-i18n="apps.support" href="../apps/marks-home/support.html">Підтримка</a></div>
-</div>
-</article>
-<article class="app-card" style="--app-a:#2e9e57;--app-b:#d9f1ff">
-<div class="app-card-art"><img alt="" height="500" loading="lazy" src="../apps/marks-trains/media/feature.webp" width="1024"/><span class="plat-chips"><span class="status status-live"><b>Android</b><span data-i18n="st.live">доступно</span></span><span class="status status-live"><b>iOS</b><span data-i18n="st.live">доступно</span></span></span></div>
-<div class="app-card-body">
-<div class="app-card-head"><img alt="" class="app-card-icon" height="76" src="../apps/marks-trains/media/icon.webp" width="76"/>
-<div><h3><a class="link-cover" data-i18n="apps.marks-trains.name" href="apps/marks-trains/index.html" style="color:inherit;text-decoration:none">Потяги Марка</a></h3><span class="meta" data-i18n="apps.marks-trains.meta">🚂 Залізниця · 2–5 років</span></div></div>
-<p class="app-card-tagline" data-i18n="apps.marks-trains.tagline">Збери потяг, причепи вагони — і в дорогу!</p>
-<p class="app-card-price"><span aria-hidden="true">💳 </span><span data-i18n="apps.marks-trains.price">3 рівні та депо безкоштовно, далі — підписка</span></p>
-<div class="app-card-actions"><a class="btn btn-violet btn-sm" data-i18n="apps.more" href="apps/marks-trains/index.html">Детальніше →</a></div>
-<div class="app-card-privacy"><span data-i18n="apps.privacy">Конфіденційність:</span><a data-i18n="apps.android" href="../apps/marks-trains/privacy-android.html">Android</a><a data-i18n="apps.ios" href="../apps/marks-trains/privacy-ios.html">iOS</a>· <a data-i18n="apps.support" href="../apps/marks-trains/support.html">Підтримка</a></div>
-</div>
-</article>
-</div>
+<!-- ═══ 4. YouTube-канали різними мовами ═══ -->
+<section class="tube" id="youtube">
+<div class="in">
+<div class="lead"><h2 data-i18n="yt.title">Дивіться Марка на YouTube</h2><p data-i18n="yt.lead">Спокійні навчальні відео для малюків. Оберіть мову.</p></div>
+<ul>
+<li><div class="ch"><h3>Mark the Cat</h3><p data-i18n="yt.en">Англійською</p><a data-i18n="yt.open" href="https://www.youtube.com/@MarkTheCatKids" rel="noopener" target="_blank">Відкрити канал</a></div><div class="vids"><a aria-label="Mark the Cat: YouTube" class="vid" href="https://www.youtube.com/watch?v=bEHJvqeY7do" rel="noopener" target="_blank"><img alt="" height="360" loading="lazy" src="../assets/yt/bEHJvqeY7do.webp" width="640"/><i></i></a><a aria-label="Mark the Cat: YouTube" class="vid" href="https://www.youtube.com/watch?v=1Apke6_GItw" rel="noopener" target="_blank"><img alt="" height="360" loading="lazy" src="../assets/yt/1Apke6_GItw.webp" width="640"/><i></i></a><a aria-label="Mark the Cat: YouTube" class="vid" href="https://www.youtube.com/watch?v=m4APx9CTZGc" rel="noopener" target="_blank"><img alt="" height="360" loading="lazy" src="../assets/yt/m4APx9CTZGc.webp" width="640"/><i></i></a></div></li>
+<li><div class="ch"><h3>Kocúr Mark</h3><p data-i18n="yt.sk">Словацькою</p><a data-i18n="yt.open" href="https://www.youtube.com/@KocurMarkSK" rel="noopener" target="_blank">Відкрити канал</a></div><div class="vids"><a aria-label="Kocúr Mark: YouTube" class="vid" href="https://www.youtube.com/watch?v=E8UerQ-d4yY" rel="noopener" target="_blank"><img alt="" height="360" loading="lazy" src="../assets/yt/E8UerQ-d4yY.webp" width="640"/><i></i></a><a aria-label="Kocúr Mark: YouTube" class="vid" href="https://www.youtube.com/watch?v=r7MAVkxqp_U" rel="noopener" target="_blank"><img alt="" height="360" loading="lazy" src="../assets/yt/r7MAVkxqp_U.webp" width="640"/><i></i></a><a aria-label="Kocúr Mark: YouTube" class="vid" href="https://www.youtube.com/watch?v=zXyL-duy-zs" rel="noopener" target="_blank"><img alt="" height="360" loading="lazy" src="../assets/yt/zXyL-duy-zs.webp" width="640"/><i></i></a></div></li>
+<li><div class="ch"><h3>Kocour Mark</h3><p data-i18n="yt.cs">Чеською</p><a data-i18n="yt.open" href="https://www.youtube.com/@KocourMarkCZ" rel="noopener" target="_blank">Відкрити канал</a></div><div class="vids"><div class="soon"><img alt="" height="520" loading="lazy" src="../assets/mark/host_point.webp" width="454"/><p data-i18n="yt.soon">Перші відео чеською вже готуємо</p></div></div></li>
+</ul>
 </div>
 </section>
-<!-- ═══ 7. Батькам ═══ -->
-<section class="section" data-cat-section="parents" id="parents">
-<div class="section-inner reveal">
-<h2 data-i18n="parents.title">Створено з турботою про батьків 👨‍👩‍👧</h2>
-<p class="section-lead" data-i18n="parents.lead">Ці обіцянки діють у кожному застосунку з Марком.</p>
-<div class="cards-3">
-<div class="card"><div class="card-emoji">🌈</div><h3 data-i18n="parents.c1t">Програти неможливо</h3><p data-i18n="parents.c1d">Неправильний хід просто м'яко повертається назад. Жодного червоного, звуків помилки й таймерів.</p></div>
-<div class="card"><div class="card-emoji">🚫</div><h3 data-i18n="parents.c2t">Без реклами</h3><p data-i18n="parents.c2d">Жодної реклами й жодних посилань назовні із застосунку — лише гра та навчання.</p></div>
-<div class="card"><div class="card-emoji">🔒</div><h3 data-i18n="parents.c3t">Повага до приватності</h3><p data-i18n="parents.c3d">Наші ігри збирають якомога менше даних, а більшість — зовсім нічого. Кожна політика відкрита.</p></div>
-<div class="card"><div class="card-emoji">👨‍👩‍👧</div><h3 data-i18n="parents.c4t">Батьківський захист</h3><p data-i18n="parents.c4d">Налаштування й покупки закриті захистом, який маленькі ручки не відкриють.</p></div>
-<div class="card"><div class="card-emoji">✈️</div><h3 data-i18n="parents.c5t">Ігри — без інтернету</h3><p data-i18n="parents.c5d">Грайте в дорозі, на дачі чи в літаку. Інтернет потрібен лише казкам TwoMeows.</p></div>
-<div class="card"><div class="card-emoji">🗣️</div><h3 data-i18n="parents.c6t">Рідна мова</h3><p data-i18n="parents.c6d">Застосунки говорять мовою дитини — до 17 мов, — і вміти читати не потрібно.</p></div>
-</div>
-</div>
-</section>
-<!-- ═══ 8. Дітям ═══ -->
-<section class="section" data-cat-section="kids" id="kids">
-<div class="section-inner reveal">
-<h2 data-i18n="kids.title">А для дітей це просто гра ⭐</h2>
-<p class="section-lead" data-i18n="kids.lead">Кожне завдання закінчується святом і маленьким подарунком.</p>
-<div class="kids-features">
-<div class="kids-item" data-i18n="kids.f1">🎈 Кульки, конфеті й свято після кожного завдання</div>
-<div class="kids-item" data-i18n="kids.f2">🗣️ Теплий голос усе пояснює просто</div>
-<div class="kids-item" data-i18n="kids.f3">👆 Великі кнопки й легкі жести для маленьких пальчиків</div>
-<div class="kids-item" data-i18n="kids.f4">🎁 Подарунки, наліпки й малюнки, що оживають</div>
-</div>
+<!-- ═══ 5. Батькам ═══ -->
+<section class="care" id="parents">
+<div class="in">
+<div class="care-head"><h2 data-i18n="parents.title">Створено з турботою про батьків</h2><p data-i18n="parents.lead">Ці обіцянки діють у кожному застосунку з Марком.</p><img alt="" height="520" loading="lazy" src="../assets/mark/host_thumb.webp" width="381"/></div>
+<dl>
+<div><dt data-i18n="parents.c1t">Програти неможливо</dt><dd data-i18n="parents.c1d">Неправильний хід просто м'яко повертається назад. Жодного червоного, звуків помилки й таймерів.</dd></div>
+<div><dt data-i18n="parents.c2t">Без реклами</dt><dd data-i18n="parents.c2d">Жодної реклами й жодних посилань назовні із застосунку — лише гра та навчання.</dd></div>
+<div><dt data-i18n="parents.c3t">Повага до приватності</dt><dd data-i18n="parents.c3d">Наші ігри збирають якомога менше даних, а більшість — зовсім нічого. Кожна політика відкрита.</dd></div>
+<div><dt data-i18n="parents.c4t">Батьківський захист</dt><dd data-i18n="parents.c4d">Налаштування й покупки закриті захистом, який маленькі ручки не відкриють.</dd></div>
+<div><dt data-i18n="parents.c5t">Ігри — без інтернету</dt><dd data-i18n="parents.c5d">Грайте в дорозі, на дачі чи в літаку. Інтернет потрібен лише казкам TwoMeows.</dd></div>
+<div><dt data-i18n="parents.c6t">Рідна мова</dt><dd data-i18n="parents.c6d">Застосунки говорять мовою дитини — до 17 мов, — і вміти читати не потрібно.</dd></div>
+</dl>
 </div>
 </section>
-<!-- ═══ 9. Політики конфіденційності ═══ -->
-<section class="section" data-cat-section="privacy" id="privacy">
-<div class="section-inner reveal">
-<h2 data-i18n="privacy.title">Політики конфіденційності 🔒</h2>
-<p class="section-lead" data-i18n="privacy.lead">У кожного застосунку своя політика для Android і для iOS. Саме ці адреси ми вказуємо в Google Play та App Store.</p>
+<!-- ═══ 6. Політики конфіденційності ═══ -->
+<section class="law" id="privacy">
+<div class="in">
+<div class="lead"><h2 data-i18n="privacy.title">Політики конфіденційності</h2><p data-i18n="privacy.lead">У кожного застосунку своя політика для Android і для iOS. Саме ці адреси ми вказуємо в Google Play та App Store.</p></div>
 <table class="policy-table">
 <thead><tr><th data-i18n="privacy.app">Застосунок</th><th data-i18n="privacy.android">Android · Google Play</th><th data-i18n="privacy.ios">iPhone та iPad · App Store</th></tr></thead>
 <tbody>
@@ -350,25 +223,18 @@
 </table>
 </div>
 </section>
-<!-- ═══ 10. Хто створює Марка: коротко про студію і посилання на її сайт ═══ -->
-<section class="section" id="studio">
-<div class="section-inner section-narrow reveal maker">
-<img alt="" height="120" loading="lazy" src="../assets/brand/octo.webp" width="98"/>
+<!-- ═══ 7. Контакти й студія ═══ -->
+<section class="mail" id="contact">
+<div class="in">
+<img alt="" class="mail-cat" height="520" loading="lazy" src="../assets/mark/host_cheer.webp" width="368"/>
 <div>
-<h2 data-i18n="studio.title">Хто створює Марка</h2>
-<p data-i18n="studio.lead">Ігри й відео з Марком робить OctoTechnology — невелика незалежна студія. На її сайті є й інші наші проєкти.</p>
-<a class="btn btn-ghost btn-sm" data-i18n="studio.cta" href="https://octotechnology.dev/">На сайт студії →</a>
-</div>
-</div>
-</section>
-<!-- ═══ 11. Контакти ═══ -->
-<section class="section" id="contact">
-<div class="section-inner section-narrow reveal">
-<div class="cta-box">
-<img alt="" class="cta-mark cta-cat" src="../assets/mark/host_cheer.webp"/>
-<h2 data-i18n="contact.title">Напишіть нам 💌</h2>
+<h2 data-i18n="contact.title">Напишіть нам</h2>
 <p data-i18n="contact.lead">Питання, ідеї чи відгуки про наші застосунки — ми читаємо кожен лист.</p>
-<a class="btn btn-primary btn-lg" data-i18n="contact.cta" href="mailto:octo.technology.dev@gmail.com">✉️ octo.technology.dev@gmail.com</a>
+<a class="mail-link" data-i18n="contact.cta" href="mailto:octo.technology.dev@gmail.com">octo.technology.dev@gmail.com</a>
+</div>
+<div class="maker" id="studio">
+<img alt="" height="120" loading="lazy" src="../assets/brand/octo.webp" width="98"/>
+<div><h3 data-i18n="studio.title">Хто створює Марка</h3><p data-i18n="studio.lead">Ігри й відео з Марком робить OctoTechnology — невелика незалежна студія. На її сайті є й інші наші проєкти.</p><a data-i18n="studio.cta" href="https://octotechnology.dev/">На сайт студії →</a></div>
 </div>
 </div>
 </section>
@@ -376,7 +242,7 @@
 <footer class="site-footer">
 <div class="footer-inner">
 <div class="footer-brand">
-<img alt="" height="46" src="../assets/brand-mark/logo.webp?v=202612281703" width="46"/>
+<img alt="" height="46" src="../assets/brand-mark/logo.webp?v=202612281712" width="46"/>
 <div>
 <span class="logo-text">Mark<em> the Cat</em></span>
 <p data-i18n="footer.tag">Добрі ігри й відео для дітей</p>
@@ -390,7 +256,7 @@
 <p class="footer-copy">© 2026 · <a href="https://octotechnology.dev/">Created by OctoTechnology</a></p>
 </div>
 </footer>
-<script src="../js/i18n.js?v=202612281703"></script>
-<script src="../js/main.js?v=202612281703"></script>
+<script src="../js/i18n.js?v=202612281712"></script>
+<script src="../js/main.js?v=202612281712"></script>
 </body>
 </html>

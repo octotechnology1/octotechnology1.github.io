@@ -2,99 +2,54 @@
 <html lang="en" data-root="">
 <head>
 [[head]]
+  <link rel="stylesheet" href="css/home.css?v=[[ver]]">
 </head>
-<body>
+<body class="home">
 [[header]]
 
-  <!-- Марк визирає з боків у секціях про ігри. Студія (восьминіг) — лише в блоці «Хто створює Марка» і в підвалі. -->
-  <div class="cats-layer" aria-hidden="true">
-    <img class="cat cat-right cat-l flip" data-cat="apps" src="assets/mark/mechanic.webp" alt="">
-    <img class="cat cat-left cat-m"  data-cat="videos"   src="assets/mark/host_point.webp" alt="">
-    <img class="cat cat-right cat-m flip" data-cat="explore" src="assets/mark/artist_show.webp" alt="">
-  </div>
-
   <main>
-    <!-- ═══ 1. Hero ═══ -->
-    <section class="hero" id="hero" data-cat-section="hero">
-      <div class="hero-text rise">
-        <span class="hero-badge" data-i18n="hero.badge">{{hero.badge}}</span>
+    <!-- ═══ 1. Перший екран: усі ролі Марка на пагорбі ═══ -->
+    <section class="meadow" id="hero">
+      <svg class="sky" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+        <g fill="#fff"><path class="puff" d="M150 250h230a38 38 0 0 0 4-76 62 62 0 0 0-114-34 50 50 0 0 0-84 30 41 41 0 0 0-36 80z"/><path class="puff p2" d="M1270 190h190a32 32 0 0 0 3-64 52 52 0 0 0-96-28 42 42 0 0 0-70 25 34 34 0 0 0-27 67z"/><path class="puff p3" opacity=".8" d="M1080 420h120a21 21 0 0 0 2-42 34 34 0 0 0-62-18 27 27 0 0 0-45 16 22 22 0 0 0-15 44z"/><path class="puff p3" opacity=".8" d="M420 440h120a21 21 0 0 0 2-42 34 34 0 0 0-62-18 27 27 0 0 0-45 16 22 22 0 0 0-15 44z"/></g>
+      </svg>
+      <svg class="balloon" viewBox="0 0 160 250" aria-hidden="true"><g stroke="#22181a" stroke-width="4" stroke-linejoin="round"><path fill="#ff6f91" d="M80 4c43 0 74 32 74 73 0 38-34 66-48 96H54C40 143 6 115 6 77 6 36 37 4 80 4z"/><path fill="#fff" d="M80 4c22 0 36 34 36 73 0 38-12 66-20 96H64c-8-30-20-58-20-96C44 38 58 4 80 4z"/><path fill="#ff6f91" d="M80 4c7 0 13 34 13 73 0 38-4 66-7 96H74c-3-30-7-58-7-96C67 38 73 4 80 4z"/><path fill="none" d="M58 173l8 36M102 173l-8 36"/><path fill="#c98a4b" d="M58 207h44l-5 36H63z"/></g></svg>
+      <div class="meadow-text rise">
         <h1 data-i18n-html="hero.title">{{{hero.title}}}</h1>
-        <p class="hero-sub" data-i18n="hero.sub">{{hero.sub}}</p>
+        <p data-i18n="hero.sub">{{hero.sub}}</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#apps" data-i18n="hero.cta1">{{hero.cta1}}</a>
           <a class="btn btn-ghost" href="#youtube" data-i18n="hero.cta2">{{hero.cta2}}</a>
         </div>
-        <ul class="hero-points">
-          <li data-i18n="hero.p1">{{hero.p1}}</li>
-          <li data-i18n="hero.p4">{{hero.p4}}</li>
-          <li data-i18n="hero.p2">{{hero.p2}}</li>
-          <li data-i18n="hero.p3">{{hero.p3}}</li>
+      </div>
+      <div class="cast" aria-hidden="true">
+        <svg class="hills" viewBox="0 0 1600 330" preserveAspectRatio="xMidYMax slice"><g stroke="#22181a" stroke-width="4"><path fill="#a8dd6b" d="M-10 150C140 40 330 60 480 130S800 60 1010 110S1370 20 1610 120V400H-10Z"/><g fill="#5fb548"><path stroke="#7a4a20" d="M196 132v-34" stroke-width="10"/><circle cx="196" cy="70" r="38"/><path stroke="#7a4a20" d="M1408 104V72" stroke-width="10"/><circle cx="1408" cy="42" r="40"/><path stroke="#7a4a20" d="M1488 112V88" stroke-width="8"/><circle cx="1488" cy="66" r="27"/></g><path fill="#7fcb4f" d="M-10 236C190 160 420 190 800 172S1420 156 1610 224V400H-10Z"/></g>
+        <g fill="none" stroke="#5fb548" stroke-width="5" stroke-linecap="round"><path d="M88 268l-6-15M96 268v-19M104 268l6-15M1328 262l-6-15M1336 262v-19M1344 262l6-15M1502 292l-6-15M1510 292v-19M1518 292l6-15M300 300l-6-15M308 300v-19M316 300l6-15"/></g></svg>
+        <div class="cats">
+          <img src="assets/mark/teacher_heart.webp" alt="" width="400" height="520">
+          <img src="assets/mark/artist_hello.webp" alt="" width="484" height="520">
+          <img src="assets/mark/host_wave.webp" alt="" width="400" height="520">
+          <img src="assets/mark/trains_cheer.webp" alt="" width="375" height="520">
+          <img src="assets/mark/mechanic.webp" alt="" width="435" height="520">
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 2. Ігри ═══ -->
+    <section class="games" id="apps">
+      <div class="in">
+        <div class="lead" id="mark"><h2 data-i18n="mark.title">{{mark.title}}</h2><p data-i18n="mark.lead">{{mark.lead}}</p></div>
+        <ul class="game-grid">
+[[game_cards]]
         </ul>
-      </div>
-
-      <!-- 3D-орбіта: Марк і його ігри -->
-      <div class="orbit-stage rise rise-2" aria-label="Mark the Cat apps">
-        <div class="orbit-tilt">
-          <div class="orbit-glow"></div>
-          <div class="orbit-island"></div>
-          <span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span><span class="bubble b4"></span>
-          <img class="octo-hero mark-hero" src="assets/mark/host_wave.webp" alt="Mark the Cat" width="400" height="520">
-          <div class="orbit"><div class="orbit-ring">
-[[orbit_items]]
-          </div></div>
-        </div>
+        [[eu_note]]
       </div>
     </section>
 
-    <!-- ═══ 2. Полиця застосунків (книжечки) ═══ -->
-    <section class="section" id="apps" data-cat-section="apps">
-      <div class="section-inner reveal">
-        <h2 data-i18n="shelf.title">{{shelf.title}}</h2>
-        <p class="section-lead" data-i18n="shelf.lead">{{shelf.lead}}</p>
-        <div class="shelf">
-          <div class="shelf-track">
-[[shelf]]
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ 3. YouTube-канали різними мовами ═══ -->
-    <section class="section" id="youtube">
-      <div class="section-inner reveal">
-        <h2 data-i18n="yt.title">{{yt.title}}</h2>
-        <p class="section-lead" data-i18n="yt.lead">{{yt.lead}}</p>
-        <div class="yt-grid">
-[[yt_cards]]
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ 4. Серія застосунків «Пригоди кота Марка» (герой серії, а не обличчя сайту) ═══ -->
-    <section class="section" id="mark">
-      <div class="section-inner reveal">
-        <p class="series-badge"><span data-i18n="mark.badge">{{mark.badge}}</span></p>
-        <h2 data-i18n="mark.title">{{mark.title}}</h2>
-        <p class="section-lead" data-i18n="mark.lead">{{mark.lead}}</p>
-        <div class="mark-grid">
-[[mark_tiles]]
-        </div>
-        <p class="motto" data-i18n="mark.motto">{{mark.motto}}</p>
-        <div class="stats stats-after">
-          <div class="stat"><b data-count="[[app_count]]">[[app_count]]</b><span data-i18n="studio.s1">{{studio.s1}}</span></div>
-          <div class="stat"><b data-count="17">17</b><span data-i18n="studio.s2">{{studio.s2}}</span></div>
-          <div class="stat"><b data-count="2">2</b><span data-i18n="studio.s3">{{studio.s3}}</span></div>
-          <div class="stat"><b>2–7</b><span data-i18n="studio.s4">{{studio.s4}}</span></div>
-          <div class="stat"><b>0</b><span data-i18n="studio.s5">{{studio.s5}}</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ 5. Відео ═══ -->
-    <section class="section" id="videos" data-cat-section="videos">
-      <div class="section-inner reveal">
-        <h2 data-i18n="video.title">{{video.title}}</h2>
-        <p class="section-lead" data-i18n="video.lead">{{video.lead}}</p>
+    <!-- ═══ 3. Шоурил ═══ -->
+    <section class="show" id="videos">
+      <div class="in">
+        <div class="lead"><h2 data-i18n="video.title">{{video.title}}</h2><p data-i18n="video.lead">{{video.lead}}</p></div>
         <div class="reel" data-chapters='[[chapters_json]]'>
           <video id="reel-video" muted loop playsinline preload="metadata" poster="assets/video/showreel.jpg?v=[[ver]]">
             <source src="assets/video/showreel.mp4?v=[[ver]]" type="video/mp4">
@@ -105,80 +60,54 @@
         <div class="reel-chips">
 [[reel_chips]]
         </div>
-        <p class="reel-note" data-i18n="video.full">{{video.full}}</p>
       </div>
     </section>
 
-    <!-- ═══ 6. Картки застосунків ═══ -->
-    <section class="section" id="explore" data-cat-section="explore">
-      <div class="section-inner reveal">
-        <h2 data-i18n="apps.title">{{apps.title}}</h2>
-        <p class="section-lead" data-i18n="apps.lead">{{apps.lead}}</p>
-        <div class="apps-grid">
-[[app_cards]]
-        </div>
+    <!-- ═══ 4. YouTube-канали різними мовами ═══ -->
+    <section class="tube" id="youtube">
+      <div class="in">
+        <div class="lead"><h2 data-i18n="yt.title">{{yt.title}}</h2><p data-i18n="yt.lead">{{yt.lead}}</p></div>
+        <ul>
+[[yt_cards]]
+        </ul>
       </div>
     </section>
 
-    <!-- ═══ 7. Батькам ═══ -->
-    <section class="section" id="parents" data-cat-section="parents">
-      <div class="section-inner reveal">
-        <h2 data-i18n="parents.title">{{parents.title}}</h2>
-        <p class="section-lead" data-i18n="parents.lead">{{parents.lead}}</p>
-        <div class="cards-3">
-          <div class="card"><div class="card-emoji">🌈</div><h3 data-i18n="parents.c1t">{{parents.c1t}}</h3><p data-i18n="parents.c1d">{{parents.c1d}}</p></div>
-          <div class="card"><div class="card-emoji">🚫</div><h3 data-i18n="parents.c2t">{{parents.c2t}}</h3><p data-i18n="parents.c2d">{{parents.c2d}}</p></div>
-          <div class="card"><div class="card-emoji">🔒</div><h3 data-i18n="parents.c3t">{{parents.c3t}}</h3><p data-i18n="parents.c3d">{{parents.c3d}}</p></div>
-          <div class="card"><div class="card-emoji">👨‍👩‍👧</div><h3 data-i18n="parents.c4t">{{parents.c4t}}</h3><p data-i18n="parents.c4d">{{parents.c4d}}</p></div>
-          <div class="card"><div class="card-emoji">✈️</div><h3 data-i18n="parents.c5t">{{parents.c5t}}</h3><p data-i18n="parents.c5d">{{parents.c5d}}</p></div>
-          <div class="card"><div class="card-emoji">🗣️</div><h3 data-i18n="parents.c6t">{{parents.c6t}}</h3><p data-i18n="parents.c6d">{{parents.c6d}}</p></div>
-        </div>
+    <!-- ═══ 5. Батькам ═══ -->
+    <section class="care" id="parents">
+      <div class="in">
+        <div class="care-head"><h2 data-i18n="parents.title">{{parents.title}}</h2><p data-i18n="parents.lead">{{parents.lead}}</p><img src="assets/mark/host_thumb.webp" alt="" width="381" height="520" loading="lazy"></div>
+        <dl>
+          <div><dt data-i18n="parents.c1t">{{parents.c1t}}</dt><dd data-i18n="parents.c1d">{{parents.c1d}}</dd></div>
+          <div><dt data-i18n="parents.c2t">{{parents.c2t}}</dt><dd data-i18n="parents.c2d">{{parents.c2d}}</dd></div>
+          <div><dt data-i18n="parents.c3t">{{parents.c3t}}</dt><dd data-i18n="parents.c3d">{{parents.c3d}}</dd></div>
+          <div><dt data-i18n="parents.c4t">{{parents.c4t}}</dt><dd data-i18n="parents.c4d">{{parents.c4d}}</dd></div>
+          <div><dt data-i18n="parents.c5t">{{parents.c5t}}</dt><dd data-i18n="parents.c5d">{{parents.c5d}}</dd></div>
+          <div><dt data-i18n="parents.c6t">{{parents.c6t}}</dt><dd data-i18n="parents.c6d">{{parents.c6d}}</dd></div>
+        </dl>
       </div>
     </section>
 
-    <!-- ═══ 8. Дітям ═══ -->
-    <section class="section" id="kids" data-cat-section="kids">
-      <div class="section-inner reveal">
-        <h2 data-i18n="kids.title">{{kids.title}}</h2>
-        <p class="section-lead" data-i18n="kids.lead">{{kids.lead}}</p>
-        <div class="kids-features">
-          <div class="kids-item" data-i18n="kids.f1">{{kids.f1}}</div>
-          <div class="kids-item" data-i18n="kids.f2">{{kids.f2}}</div>
-          <div class="kids-item" data-i18n="kids.f3">{{kids.f3}}</div>
-          <div class="kids-item" data-i18n="kids.f4">{{kids.f4}}</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ 9. Політики конфіденційності ═══ -->
-    <section class="section" id="privacy" data-cat-section="privacy">
-      <div class="section-inner reveal">
-        <h2 data-i18n="privacy.title">{{privacy.title}}</h2>
-        <p class="section-lead" data-i18n="privacy.lead">{{privacy.lead}}</p>
+    <!-- ═══ 6. Політики конфіденційності ═══ -->
+    <section class="law" id="privacy">
+      <div class="in">
+        <div class="lead"><h2 data-i18n="privacy.title">{{privacy.title}}</h2><p data-i18n="privacy.lead">{{privacy.lead}}</p></div>
 [[policy_table]]
       </div>
     </section>
 
-    <!-- ═══ 10. Хто створює Марка: коротко про студію і посилання на її сайт ═══ -->
-    <section class="section" id="studio">
-      <div class="section-inner section-narrow reveal maker">
-        <img src="assets/brand/octo.webp" alt="" width="98" height="120" loading="lazy">
+    <!-- ═══ 7. Контакти й студія ═══ -->
+    <section class="mail" id="contact">
+      <div class="in">
+        <img class="mail-cat" src="assets/mark/host_cheer.webp" alt="" width="368" height="520" loading="lazy">
         <div>
-          <h2 data-i18n="studio.title">{{studio.title}}</h2>
-          <p data-i18n="studio.lead">{{studio.lead}}</p>
-          <a class="btn btn-ghost btn-sm" href="[[studio_url]]" data-i18n="studio.cta">{{studio.cta}}</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ 11. Контакти ═══ -->
-    <section class="section" id="contact">
-      <div class="section-inner section-narrow reveal">
-        <div class="cta-box">
-          <img class="cta-mark cta-cat" src="assets/mark/host_cheer.webp" alt="">
           <h2 data-i18n="contact.title">{{contact.title}}</h2>
           <p data-i18n="contact.lead">{{contact.lead}}</p>
-          <a class="btn btn-primary btn-lg" href="mailto:octo.technology.dev@gmail.com" data-i18n="contact.cta">{{contact.cta}}</a>
+          <a class="mail-link" href="mailto:octo.technology.dev@gmail.com" data-i18n="contact.cta">{{contact.cta}}</a>
+        </div>
+        <div class="maker" id="studio">
+          <img src="assets/brand/octo.webp" alt="" width="98" height="120" loading="lazy">
+          <div><h3 data-i18n="studio.title">{{studio.title}}</h3><p data-i18n="studio.lead">{{studio.lead}}</p><a href="[[studio_url]]" data-i18n="studio.cta">{{studio.cta}}</a></div>
         </div>
       </div>
     </section>
