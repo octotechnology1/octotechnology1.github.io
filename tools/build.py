@@ -402,12 +402,16 @@ def org_jsonld():
 VIDEOS = {"yt.en": ["bEHJvqeY7do", "1Apke6_GItw", "m4APx9CTZGc"], "yt.sk": ["E8UerQ-d4yY", "r7MAVkxqp_U", "zXyL-duy-zs"], "yt.cs": []}   # обложки: assets/yt/<id>.webp
 
 
+# слои кота показываем вместе: иначе на медленной сети лапа появляется раньше тела
+WAIT = '<script>(function(s){var c=s.parentNode,i=[].slice.call(c.querySelectorAll("img")),n=i.length,ok=function(){c.classList.remove("wait")};c.classList.add("wait");i.forEach(function(e){var d=function(){--n||ok()};if(e.complete)d();else e.onload=e.onerror=d});setTimeout(ok,8000)})(document.currentScript)</script>'
+
+
 def live_cat(name, cls=""):
     """Марк, который машет лапой и моргает: слои из tools/live_cats.py, движение в css/home.css (.live-cat)."""
     c = json.loads(read(ROOT / "content/live_cats.json"))[name]
     img = "".join(f'<img class="{k}" src="assets/mark/live/{name}-{k}.webp" alt="" width="{c[k]["w"]}" height="{c[k]["h"]}" style="{c[k]["css"]}">'
                   for k in ("line", "body", "arm", "lids"))
-    return f'<span class="live-cat{" " + cls if cls else ""}">{img}</span>'
+    return f'<span class="live-cat{" " + cls if cls else ""}">{img}{WAIT}</span>'
 
 
 def yt_cards():
@@ -709,6 +713,10 @@ def build_localized(dicts, apps):
             h["lang"] = l
             h["data-root"] = posixpath.relpath(".", posixpath.join(l, posixpath.dirname(page))) + "/"
             h["data-page-lang"] = l
+            for b in soup.select(".lang-switch button"):          # свой язык подсвечен сразу, не дожидаясь i18n.js
+                b["class"] = ["active"] if b["data-lang"] == l else []
+                if not b["class"]:
+                    del b["class"]
             title = soup.title.get_text()
             desc = soup.find("meta", attrs={"name": "description"})
             for prop, val in (("og:title", title), ("og:description", desc["content"] if desc else ""),

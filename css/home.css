@@ -33,6 +33,7 @@
 .live-cat { position: relative; }
 .live-cat img { position: absolute; display: block; height: auto; max-width: none; }
 .live-cat .body { position: relative; }
+.live-cat.wait img { visibility: hidden; }   /* пока не загрузятся все слои */
 .live-cat .line, .live-cat .arm { will-change: transform; animation: wave 5s ease-in-out infinite; }
 .live-cat .lids { opacity: 0; will-change: opacity; animation: blink 4.4s linear infinite; }
 .cats > :nth-child(2) .line, .cats > :nth-child(2) .arm { animation-delay: -1.7s; } .cats > :nth-child(4) .line, .cats > :nth-child(4) .arm { animation-delay: -3.3s; }
