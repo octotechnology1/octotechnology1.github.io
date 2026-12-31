@@ -22,10 +22,24 @@
 .cast { position: relative; margin-top: clamp(10px, 2vw, 26px); }
 .hills { position: absolute; left: 0; bottom: -4px; width: 100%; height: 330px; }
 .cats { position: relative; display: flex; justify-content: center; align-items: flex-end; max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter) 34px; }
-.cats img { height: auto; flex: 0 1 auto; transform-origin: 50% 100%; animation: breathe 3.6s ease-in-out infinite alternate; }
-.cats img:nth-child(1) { width: 17%; margin-bottom: 26px; animation-delay: -1s; } .cats img:nth-child(2) { width: 21%; margin: 0 -1.5% 6px 0; animation-delay: -2s; }
-.cats img:nth-child(3) { width: 25%; z-index: 1; margin-bottom: -14px; } .cats img:nth-child(4) { width: 17%; margin: 0 0 8px -1%; animation-delay: -2.6s; } .cats img:nth-child(5) { width: 18.5%; margin-bottom: 28px; animation-delay: -.6s; }
-@keyframes breathe { from { transform: scale(1, 1); } to { transform: scale(1.012, .982); } }
+.cats > * { display: block; height: auto; flex: 0 1 auto; transform-origin: 50% 100%; animation: sway 3.4s ease-in-out infinite alternate; }
+.cats > :nth-child(1) { width: 17%; margin-bottom: 26px; animation-delay: -1s; } .cats > :nth-child(2) { width: 21%; margin: 0 -1.5% 6px 0; animation-delay: -2s; }
+.cats > :nth-child(3) { width: 25%; z-index: 1; margin-bottom: -14px; } .cats > :nth-child(4) { width: 17%; margin: 0 0 8px -1%; animation-delay: -2.6s; } .cats > :nth-child(5) { width: 18.5%; margin-bottom: 28px; animation-delay: -.6s; }
+.cats > :nth-child(1), .cats > :nth-child(5) { animation: hop 5.2s ease-in-out infinite; }   /* эти двое нарисованы цельной картинкой: приседают и подпрыгивают */
+@keyframes sway { from { transform: rotate(-1.4deg) scale(1, 1); } to { transform: rotate(1.4deg) scale(1.015, .975); } }
+@keyframes hop { 0%, 46%, 100% { transform: rotate(-1.5deg); } 23% { transform: rotate(1.5deg) scale(1.015, .98); } 56% { transform: scale(1.05, .92); } 66% { transform: translateY(-7%) scale(.98, 1.03); } 76% { transform: scale(1.04, .94); } 84% { transform: none; } }
+
+/* живой Марк: слои из tools/live_cats.py. Двигаются только transform и opacity готовых картинок — это делает видеокарта, без рывков */
+.live-cat { position: relative; }
+.live-cat img { position: absolute; display: block; height: auto; max-width: none; }
+.live-cat .body { position: relative; }
+.live-cat .line, .live-cat .arm { will-change: transform; animation: wave 5s ease-in-out infinite; }
+.live-cat .lids { opacity: 0; will-change: opacity; animation: blink 4.4s linear infinite; }
+.cats > :nth-child(2) .line, .cats > :nth-child(2) .arm { animation-delay: -1.7s; } .cats > :nth-child(4) .line, .cats > :nth-child(4) .arm { animation-delay: -3.3s; }
+.cats > :nth-child(2) .lids { animation-delay: -1.2s; } .cats > :nth-child(4) .lids { animation-delay: -2.9s; }
+@keyframes wave { 0%, 100% { transform: rotate(-2deg); } 8% { transform: rotate(-12deg); } 17% { transform: rotate(15deg); } 26% { transform: rotate(-11deg); } 35% { transform: rotate(15deg); } 44% { transform: rotate(-9deg); } 55% { transform: rotate(5deg); } 78% { transform: rotate(2deg); } }
+@keyframes blink { 0%, 95% { opacity: 0; } 95.5%, 98.6% { opacity: 1; } 99.1%, 100% { opacity: 0; } }
+.care-head img, .mail-cat, .home .soon img { transform-origin: 50% 100%; animation: sway 3.4s ease-in-out infinite alternate; }
 
 /* 2. игры */
 .games { background: #7fcb4f; padding: 72px 0 120px; }
@@ -43,6 +57,7 @@
 .show { background: #14385f; color: #fff; padding: 104px 0; }
 .show .reel { max-width: none; margin: 0; border: 0; border-radius: 30px; box-shadow: none; }
 .show .reel-chip { background: #25507f; color: #fff; border-color: transparent; box-shadow: none; } .show .reel-chip.active { background: var(--sun); color: var(--ink); border-color: transparent; }
+.show .reel-label { color: var(--ink); }   /* была белая на белом */
 
 /* 4. YouTube */
 .tube { background: var(--sun); padding: 104px 0; }
@@ -76,7 +91,7 @@
 @media (max-width: 980px) { .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .care .in { gap: 40px; } .care dl { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
 @media (max-width: 760px) {
   .lead { grid-template-columns: minmax(0, 1fr); margin-bottom: 32px; } .meadow-text p { font-size: 18px; }
-  .hills { height: 230px; } .cats { padding: 0 4px 24px; } .cats img:nth-child(1), .cats img:nth-child(5) { width: 20%; } .cats img:nth-child(2) { width: 27%; margin-left: -4%; } .cats img:nth-child(3) { width: 34%; margin-left: -4%; } .cats img:nth-child(4) { width: 22%; margin-left: -4%; }
+  .hills { height: 230px; } .cats { padding: 0 4px 24px; } .cats > :nth-child(1), .cats > :nth-child(5) { width: 20%; } .cats > :nth-child(2) { width: 27%; margin-left: -4%; } .cats > :nth-child(3) { width: 34%; margin-left: -4%; } .cats > :nth-child(4) { width: 22%; margin-left: -4%; }
   .balloon { bottom: 200px; width: 46px; }
   .games { padding: 48px 0 72px; } .show, .tube, .law { padding: 72px 0; } .show .reel { border-radius: 20px; }
   .tube li { grid-template-columns: minmax(0, 1fr); gap: 14px; } .ch { display: grid; grid-template-columns: 1fr auto; } .ch p { grid-row: 2; margin: 0; } .ch a { grid-column: 2; grid-row: 1 / 3; align-self: center; }
@@ -84,5 +99,6 @@
   .care { padding-top: 72px; } .care .in { grid-template-columns: minmax(0, 1fr); } .care dl { padding: 0; } .care-head { display: contents; } .care-head h2 { order: 0; } .care-head p { margin: -20px 0 0; order: 1; } .care dl { order: 2; } .care-head img { order: 3; width: 210px; padding-top: 0; }
   .mail { padding: 64px 0; } .mail .in { grid-template-columns: minmax(0, 1fr); } .mail-cat { width: 160px; } .maker { align-items: flex-start; gap: 18px; padding: 24px 20px; margin-top: 24px; border-radius: 24px; } .maker img { width: 56px; }
 }
+@media (max-width: 420px) { .home h2 { font-size: clamp(25px, 8.2vw, 32px); } .mail-link { font-size: clamp(15px, 5vw, 19px); } }
 @media (max-width: 600px) { .game-grid { grid-template-columns: minmax(0, 1fr); } }
-@media (prefers-reduced-motion: reduce) { .puff, .balloon, .cats img { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .puff, .balloon, .cats > *, .live-cat img, .care-head img, .mail-cat, .home .soon img { animation: none !important; } }

@@ -161,3 +161,8 @@ GitHub Pages: гілка `main`, корінь. Пуш — від акаунта 
 Финальный кадр этих четырёх роликов — «Google Play + App Store». У `marks-art` и `marks-home` на сайте — демо без
 кадра с магазинами. После пересборки ролика: `python tools/import_media.py --only <slug>` (переделает и картинки
 приложения) или только видео тем же ffmpeg, что в `video_web()`; затем коммит и `git push origin HEAD:main`.
+
+## Живі анімації (31.12.2026)
+
+`python tools/live_cats.py` робить шари Марка (тіло, лапа, заплющені очі) в `assets/mark/live/`; рух у `css/home.css` (`.live-cat`).
+`python tools/reel_trim.py` прибирає зі шоуріла завмерлі місця й додає «Поїзди Марка»; після обох — `python tools/build.py`.

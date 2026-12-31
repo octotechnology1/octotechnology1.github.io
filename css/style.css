@@ -695,3 +695,8 @@ body:not(.home) .cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } b
 @media (max-width: 860px) { body:not(.home) .cards-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
 @media (max-width: 520px) { body:not(.home) .cards-3 { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 420px) { .site-header { gap: 8px; padding-inline: 12px; } .logo-icon { width: 32px; height: 32px; } .logo-text { font-size: 16px; } .lang-switch { gap: 0; } .lang-switch button { padding: 6px 6px; font-size: 12px; } .nav-toggle { width: 38px; } }
+
+/* 31.12.2026: осьминог в шапке Plusik не сплющен; почта и длинные слова в политиках не выходят за край узкого телефона */
+.logo-icon, .footer-brand img { object-fit: contain; }
+.policy { overflow-wrap: anywhere; } .policy td, .policy th { overflow-wrap: break-word; }
+@media (max-width: 360px) { h1 { font-size: 27px; } .site-header .logo-text em { display: none; } }

@@ -71,7 +71,7 @@ def read(p):
 def write(p, text):
     p = ROOT / p
     if p.suffix == ".html":        # картинки Марка с номером версии: иначе после правки у посетителей останутся старые из кэша
-        text = re.sub(r'((?:assets/mark/\w+|media/mark)\.webp)"', rf'\1?v={VER}"', text)
+        text = re.sub(r'((?:assets/mark/(?:live/)?[\w-]+|media/mark)\.webp)"', rf'\1?v={VER}"', text)
     p.parent.mkdir(parents=True, exist_ok=True)
     with open(p, "w", encoding="utf-8", newline="\n") as f:   # open(): работает и на Python 3.9 (Mac)
         f.write(text)
@@ -402,6 +402,14 @@ def org_jsonld():
 VIDEOS = {"yt.en": ["bEHJvqeY7do", "1Apke6_GItw", "m4APx9CTZGc"], "yt.sk": ["E8UerQ-d4yY", "r7MAVkxqp_U", "zXyL-duy-zs"], "yt.cs": []}   # обложки: assets/yt/<id>.webp
 
 
+def live_cat(name, cls=""):
+    """Марк, который машет лапой и моргает: слои из tools/live_cats.py, движение в css/home.css (.live-cat)."""
+    c = json.loads(read(ROOT / "content/live_cats.json"))[name]
+    img = "".join(f'<img class="{k}" src="assets/mark/live/{name}-{k}.webp" alt="" width="{c[k]["w"]}" height="{c[k]["h"]}" style="{c[k]["css"]}">'
+                  for k in ("line", "body", "arm", "lids"))
+    return f'<span class="live-cat{" " + cls if cls else ""}">{img}</span>'
+
+
 def yt_cards():
     out = []
     for key, code, name, nick, img in CHANNELS:
@@ -439,6 +447,7 @@ def build_home(d, apps, chapters):
     v = {
         "head": head(d, root, "meta.title", "meta.desc", SITE_URL, SITE_URL + "assets/brand-mark/og-cover.jpg", extra=org_jsonld()),
         "header": header, "footer": footer, "ver": VER, "studio_url": STUDIO_URL, "yt_cards": yt_cards(),
+        "cat_artist": live_cat("artist"), "cat_host": live_cat("host"), "cat_trains": live_cat("trains"),
         "game_cards": game_cards(apps),
         "eu_note": "" if APPSTORE_IN_EU or not any(a.get("appstore_live") for a in apps) else '<p class="eu" data-i18n="app.appstore_eu">{{app.appstore_eu}}</p>',
         "chapters_json": esc(json.dumps(chapters)), "reel_chips": reel_chips(apps, chapters, root),

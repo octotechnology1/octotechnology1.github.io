@@ -23,7 +23,7 @@
       entries.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add("shown"); revealObserver.unobserve(e.target); }
       });
-    }, { threshold: 0.12 });
+    }, { rootMargin: "0px 0px -8% 0px" });   // не частка секції: довга секція на телефоні ніколи не показала б 12 % одразу
     document.querySelectorAll(".reveal").forEach(function (el) { revealObserver.observe(el); });
     // запобіжник: якщо спостерігач запізнився, усе, що вже на екрані, показуємо одразу
     setTimeout(function () {
@@ -162,12 +162,19 @@
     }
     syncBtn();
     if ("IntersectionObserver" in window && !reduced) {
+      /* Ролик грає, доки його видно. Браузер сам зупиняє відео у схованій вкладці й у режимі енергозбереження:
+         після повернення або першого дотику запускаємо знову, якщо відвідувач не натиснув паузу сам. */
+      var inView = false, stopped = false;
+      var resume = function () { if (inView && !stopped && !document.hidden && video.paused) video.play().catch(function () {}); };
+      [playBtn, video].forEach(function (el) { el.addEventListener("click", function () { setTimeout(function () { stopped = video.paused; }, 0); }); });
+      chips.forEach(function (c) { c.addEventListener("click", function () { stopped = false; }); });
       new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) video.play().catch(function () {});
-          else video.pause();
-        });
+        inView = entries[entries.length - 1].isIntersecting;
+        if (inView) resume(); else video.pause();
       }, { threshold: 0.35 }).observe(reel);
+      document.addEventListener("visibilitychange", resume);
+      window.addEventListener("pageshow", resume);
+      document.addEventListener("touchend", resume, { passive: true });
     }
   }
 

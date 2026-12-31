@@ -1,0 +1,74 @@
+{
+ "host": {
+  "w": 399,
+  "h": 520,
+  "body": {
+   "css": "left:0.00%;top:0.00%;width:100.00%",
+   "w": 399,
+   "h": 520
+  },
+  "line": {
+   "css": "left:62.44%;top:30.50%;width:37.02%;transform-origin:16.9% 86.5%",
+   "w": 148,
+   "h": 186
+  },
+  "arm": {
+   "css": "left:63.34%;top:31.19%;width:35.22%;transform-origin:15.2% 87.9%",
+   "w": 141,
+   "h": 179
+  },
+  "lids": {
+   "css": "left:27.67%;top:28.43%;width:39.35%",
+   "w": 157,
+   "h": 65
+  }
+ },
+ "artist": {
+  "w": 484,
+  "h": 520,
+  "body": {
+   "css": "left:0.00%;top:0.00%;width:100.00%",
+   "w": 484,
+   "h": 520
+  },
+  "line": {
+   "css": "left:69.40%;top:31.36%;width:30.16%;transform-origin:16.9% 86.5%",
+   "w": 146,
+   "h": 184
+  },
+  "arm": {
+   "css": "left:70.13%;top:32.04%;width:28.70%;transform-origin:15.2% 87.9%",
+   "w": 139,
+   "h": 177
+  },
+  "lids": {
+   "css": "left:41.07%;top:29.31%;width:32.06%",
+   "w": 155,
+   "h": 64
+  }
+ },
+ "trains": {
+  "w": 399,
+  "h": 520,
+  "body": {
+   "css": "left:0.00%;top:0.00%;width:100.00%",
+   "w": 399,
+   "h": 520
+  },
+  "line": {
+   "css": "left:62.44%;top:30.50%;width:37.02%;transform-origin:16.9% 86.5%",
+   "w": 148,
+   "h": 186
+  },
+  "arm": {
+   "css": "left:63.34%;top:31.19%;width:35.22%;transform-origin:15.2% 87.9%",
+   "w": 141,
+   "h": 179
+  },
+  "lids": {
+   "css": "left:27.67%;top:28.43%;width:39.35%",
+   "w": 157,
+   "h": 65
+  }
+ }
+}
